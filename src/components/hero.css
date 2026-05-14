@@ -1,0 +1,526 @@
+/* =========================
+   NAVBAR
+========================= */
+
+.tmx-navbar-wrapper {
+  width: 100%;
+  padding: 18px 40px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.tmx-navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.tmx-navbar-logo {
+  text-decoration: none;
+  font-size: 30px;
+  font-weight: 800;
+  z-index: 1001;
+}
+
+.tmx-logo-green {
+  color: #00ff99;
+}
+
+.tmx-logo-blue {
+  color: #00bfff;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.tmx-navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* =========================
+   NAV LINKS
+========================= */
+
+.tmx-nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tmx-nav-link {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.tmx-nav-link:hover {
+  color: #00ff99;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.tmx-btn-wrapper {
+  display: flex;
+  gap: 15px;
+}
+
+.tmx-login-btn {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1px solid #00ff99;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.tmx-signin-btn {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, #00ff99, #00bfff);
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================
+   HAMBURGER
+========================= */
+
+.tmx-mobile-toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  cursor: pointer;
+
+  justify-content: center;
+  align-items: center;
+
+  transition: 0.3s ease;
+  z-index: 1001;
+
+  color: white;
+  font-size: 28px;
+}
+
+.tmx-mobile-toggle:hover {
+  background: linear-gradient(90deg, #00ff99, #00bfff);
+  color: black;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 991px) {
+
+  .tmx-navbar-wrapper {
+    padding: 16px 20px;
+  }
+
+  .tmx-mobile-toggle {
+    display: flex;
+  }
+
+  .tmx-navbar-menu {
+    position: absolute;
+    top: 75px;
+    left: 0;
+
+    width: 100%;
+
+    background: #111;
+    border-radius: 16px;
+
+    padding: 25px;
+
+    flex-direction: column;
+    gap: 25px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    transition: 0.3s ease;
+
+    z-index: 999;
+  }
+
+  .tmx-navbar-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .tmx-nav-links {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .tmx-btn-wrapper {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .tmx-login-btn,
+  .tmx-signin-btn {
+    width: 100%;
+  }
+}
+/* ====================================
+   TRADEMETA HERO SECTION
+==================================== */
+
+/* .tmx-hero-wrapper *{
+  margin: 1px;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+} */
+
+/* MAIN HERO */
+.tmx-hero-wrapper{
+  width: 100%;
+  min-height: 100vh;
+ 
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 100px 0;
+  margin-top: -90px;
+}
+
+/* BACKGROUND BLURS */
+.tmx-hero-blur-one{
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: #00ffb3;
+  filter: blur(160px);
+  opacity: 0.18;
+  top: -100px;
+  left: -100px;
+}
+
+.tmx-hero-blur-two{
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: #4da3ff;
+  filter: blur(180px);
+  opacity: 0.15;
+  bottom: -100px;
+  right: -100px;
+}
+
+/* HERO CONTENT */
+.tmx-hero-content{
+  position: relative;
+  z-index: 5;
+}
+
+/* BADGE */
+.tmx-hero-badge{
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #00ffb3;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 25px;
+  backdrop-filter: blur(10px);
+}
+
+/* TITLE */
+.tmx-hero-title{
+  font-size: 75px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 25px;
+}
+
+/* DESCRIPTION */
+.tmx-hero-description{
+  font-size: 18px;
+  color: #cfcfcf;
+  line-height: 1.8;
+  max-width: 560px;
+  margin-bottom: 35px;
+}
+
+/* BUTTONS */
+.tmx-hero-buttons{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 45px;
+}
+
+/* REGISTER BUTTON */
+.tmx-register-btn{
+  padding: 15px 34px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#00ffb3,#4da3ff);
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 12px 30px rgba(0,255,179,0.25);
+}
+
+.tmx-register-btn:hover{
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* DEMO BUTTON */
+.tmx-demo-btn{
+  padding: 15px 34px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.tmx-demo-btn:hover{
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-4px);
+}
+
+/* STATS */
+.tmx-hero-stats{
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.tmx-single-stat h3{
+  color: white;
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.tmx-single-stat p{
+  color: #a9a9a9;
+  font-size: 15px;
+}
+
+/* IMAGE WRAPPER */
+.tmx-hero-image-wrapper{
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* IMAGE GLOW */
+.tmx-image-glow{
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: linear-gradient(135deg,#00ffb3,#4da3ff);
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.22;
+  z-index: 1;
+}
+
+/* IMAGE BOX */
+.tmx-image-box{
+  position: relative;
+  z-index: 5;
+  padding: 35px;
+  border-radius: 35px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.35),
+    inset 0 1px 1px rgba(255,255,255,0.08);
+}
+
+/* SHINE EFFECT */
+.tmx-image-box::before{
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: -120px;
+  width: 220px;
+  height: 500px;
+  background: rgba(255,255,255,0.08);
+  transform: rotate(25deg);
+}
+
+/* IMAGE */
+.tmx-hero-image{
+  width: 100%;
+  max-width: 540px;
+  position: relative;
+  z-index: 2;
+  animation: tmxHeroFloat 4s ease-in-out infinite;
+
+  filter:
+    drop-shadow(0 25px 45px rgba(0,0,0,0.4));
+}
+
+/* FLOATING CARDS */
+.tmx-floating-card{
+  position: absolute;
+  z-index: 20;
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: white;
+  font-weight: 600;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+  animation: tmxCardFloat 4s ease-in-out infinite;
+     margin-bottom: 8rem;
+}
+
+/* UNIQUE CARD POSITIONS */
+
+.tmx-card-one{
+  top: 12%;
+  left: -20px;
+}
+
+.tmx-card-two{
+  bottom: 12%;
+  right: -10px;
+}
+
+.tmx-card-three{
+  top: 50%;
+  right: -50px;
+}
+
+/* IMAGE FLOAT */
+@keyframes tmxHeroFloat{
+
+  0%{
+    transform: translateY(0px);
+  }
+
+  50%{
+    transform: translateY(-18px);
+  }
+
+  100%{
+    transform: translateY(0px);
+  }
+
+}
+
+/* CARD FLOAT */
+@keyframes tmxCardFloat{
+
+  0%{
+    transform: translateY(0px);
+  }
+
+  50%{
+    transform: translateY(-10px);
+  }
+
+  100%{
+    transform: translateY(0px);
+  }
+
+}
+
+/* RESPONSIVE */
+@media(max-width:991px){
+
+  .tmx-hero-wrapper{
+    padding: 120px 0 60px;
+    text-align: center;
+    margin-top: -40px;
+  }
+
+  .tmx-hero-title{
+    font-size: 52px;
+  }
+
+  .tmx-hero-description{
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tmx-hero-buttons{
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .tmx-hero-stats{
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+  }
+
+  .tmx-image-glow{
+    width: 280px;
+    height: 280px;
+  }
+
+  .tmx-image-box{
+    padding: 20px;
+  }
+
+  .tmx-floating-card{
+    display: none;
+  }
+
+}
+
+/* MOBILE */
+@media(max-width:576px){
+
+  .tmx-hero-title{
+    font-size: 42px;
+  }
+
+  .tmx-register-btn,
+  .tmx-demo-btn{
+    width: 100%;
+  }
+
+}

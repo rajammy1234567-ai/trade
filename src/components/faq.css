@@ -1,0 +1,229 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.tradeMetaFaqWrapperUnique,
+.tradeMetaFaqWrapperUnique * {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.tradeMetaFaqWrapperUnique {
+  width: 100%;
+  min-height: 100vh;
+  padding: 80px 0 90px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(49, 125, 255, 0.12), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(36, 222, 176, 0.12), transparent 34%),
+    linear-gradient(135deg, #f7faff, #eef3f9);
+}
+
+.tradeMetaFaqContainerUnique {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 5;
+}
+
+.tradeMetaFaqGlowOneUnique {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: #397cff;
+  filter: blur(150px);
+  opacity: 0.18;
+  top: -120px;
+  left: -90px;
+}
+
+.tradeMetaFaqGlowTwoUnique {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: #19e0b4;
+  filter: blur(150px);
+  opacity: 0.16;
+  bottom: -120px;
+  right: -90px;
+}
+
+.tradeMetaFaqHeaderUnique {
+  max-width: 820px;
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.tradeMetaFaqBadgeUnique {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #397cff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.tradeMetaFaqTitleUnique {
+  margin: 0;
+  color: #24008f;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.tradeMetaFaqSubtitleUnique {
+  max-width: 700px;
+  margin: 18px auto 0;
+  color: #667085;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.tradeMetaFaqGridUnique {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+  align-items: start;
+}
+
+.tradeMetaFaqItemUnique {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(220, 228, 240, 0.95);
+  box-shadow: 0 12px 35px rgba(16, 24, 40, 0.06);
+  transition: all 0.3s ease;
+}
+
+.tradeMetaFaqItemUnique:hover {
+  transform: translateY(-3px);
+  border-color: rgba(57, 124, 255, 0.28);
+  box-shadow: 0 18px 45px rgba(16, 24, 40, 0.09);
+}
+
+.tradeMetaFaqItemActiveUnique {
+  border-color: rgba(57, 124, 255, 0.45);
+  box-shadow: 0 20px 55px rgba(57, 124, 255, 0.13);
+}
+
+.tradeMetaFaqQuestionUnique {
+  width: 100%;
+  min-height: 64px;
+  padding: 18px 22px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #252b37;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.tradeMetaFaqIconUnique {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #397cff;
+  background: rgba(57, 124, 255, 0.08);
+  font-size: 22px;
+  font-weight: 400;
+  transition: all 0.3s ease;
+}
+
+.tradeMetaFaqItemActiveUnique .tradeMetaFaqIconUnique {
+  color: #ffffff;
+  background: linear-gradient(135deg, #397cff, #19e0b4);
+  transform: rotate(180deg);
+}
+
+.tradeMetaFaqAnswerWrapUnique {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.tradeMetaFaqItemActiveUnique .tradeMetaFaqAnswerWrapUnique {
+  max-height: 220px;
+}
+
+.tradeMetaFaqAnswerUnique {
+  margin: 0;
+  padding: 0 22px 22px;
+  color: #667085;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+.tradeMetaFaqBackTopUnique {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #397cff, #19e0b4);
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 12px 35px rgba(57, 124, 255, 0.28);
+  z-index: 50;
+  transition: all 0.3s ease;
+}
+
+.tradeMetaFaqBackTopUnique:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 991px) {
+  .tradeMetaFaqWrapperUnique {
+    padding: 70px 0;
+  }
+
+  .tradeMetaFaqGridUnique {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .tradeMetaFaqContainerUnique {
+    padding: 0 16px;
+  }
+
+  .tradeMetaFaqHeaderUnique {
+    margin-bottom: 34px;
+  }
+
+  .tradeMetaFaqQuestionUnique {
+    padding: 17px 16px;
+    font-size: 14px;
+  }
+
+  .tradeMetaFaqAnswerUnique {
+    padding: 0 16px 18px;
+  }
+}

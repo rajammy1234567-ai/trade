@@ -1,0 +1,294 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.tradeMetaFooterWrapperUnique,
+.tradeMetaFooterWrapperUnique * {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.tradeMetaFooterWrapperUnique {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 90px 0 35px;
+  background:
+    radial-gradient(circle at top left, rgba(0, 255, 200, 0.08), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(0, 132, 255, 0.12), transparent 30%),
+    linear-gradient(135deg, #090014, #13002d, #1d0048);
+}
+
+.tradeMetaFooterContainerUnique {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 5;
+}
+
+/* GLOW EFFECTS */
+
+.tradeMetaFooterGlowOneUnique {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #00ffd0;
+  filter: blur(180px);
+  opacity: 0.08;
+  top: -100px;
+  left: -100px;
+}
+
+.tradeMetaFooterGlowTwoUnique {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #0084ff;
+  filter: blur(180px);
+  opacity: 0.08;
+  bottom: -100px;
+  right: -100px;
+}
+
+/* TOP AREA */
+
+.tradeMetaFooterTopUnique {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1fr;
+  gap: 70px;
+  padding-bottom: 55px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* LOGO */
+
+.tradeMetaFooterLogoWrapUnique {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.tradeMetaFooterLogoUnique {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.tradeMetaFooterLogoWrapUnique h2 {
+  color: #00cfff;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* TEXT */
+
+.tradeMetaFooterTextUnique {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+
+/* SOCIAL */
+
+.tradeMetaFooterSocialWrapUnique h4 {
+  color: #ffffff;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.tradeMetaFooterSocialIconsUnique {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tradeMetaFooterSocialIconsUnique a {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(12px);
+}
+
+.tradeMetaFooterSocialIconsUnique a:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(135deg, #00ffd0, #0084ff);
+  box-shadow: 0 15px 35px rgba(0, 132, 255, 0.28);
+}
+
+/* HEADINGS */
+
+.tradeMetaFooterSupportUnique h3,
+.tradeMetaFooterSubscribeUnique h3 {
+  color: #ffffff;
+  font-size: 24px;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+/* SUPPORT */
+
+.tradeMetaFooterSupportUnique a {
+  display: inline-block;
+  color: #00e0ff;
+  text-decoration: none;
+  font-size: 15px;
+  margin-bottom: 18px;
+  transition: 0.3s;
+}
+
+.tradeMetaFooterSupportUnique a:hover {
+  color: #ffffff;
+}
+
+.tradeMetaFooterSupportUnique p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* SUBSCRIBE */
+
+.tradeMetaFooterSubscribeUnique p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.9;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+.tradeMetaFooterFormUnique {
+  width: 100%;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.tradeMetaFooterFormUnique input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 22px;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.tradeMetaFooterFormUnique input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.tradeMetaFooterFormUnique button {
+  width: 72px;
+  height: 100%;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 24px;
+  background: linear-gradient(135deg, #00ffd0, #0084ff);
+  transition: all 0.3s ease;
+}
+
+.tradeMetaFooterFormUnique button:hover {
+  filter: brightness(1.1);
+}
+
+/* BOTTOM */
+
+.tradeMetaFooterBottomUnique {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+}
+
+.tradeMetaFooterBottomUnique p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 14px;
+}
+
+/* TOP BUTTON */
+
+.tradeMetaFooterTopBtnUnique {
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 22px;
+  background: linear-gradient(135deg, #00ffd0, #0084ff);
+  box-shadow: 0 14px 35px rgba(0, 132, 255, 0.35);
+  transition: all 0.3s ease;
+}
+
+.tradeMetaFooterTopBtnUnique:hover {
+  transform: translateY(-5px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+  .tradeMetaFooterTopUnique {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .tradeMetaFooterTextUnique {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .tradeMetaFooterWrapperUnique {
+    padding: 70px 0 30px;
+  }
+
+  .tradeMetaFooterContainerUnique {
+    padding: 0 16px;
+  }
+
+  .tradeMetaFooterBottomUnique {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .tradeMetaFooterFormUnique {
+    height: 58px;
+  }
+
+  .tradeMetaFooterLogoWrapUnique h2 {
+    font-size: 24px;
+  }
+}

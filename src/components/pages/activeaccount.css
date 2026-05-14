@@ -1,0 +1,119 @@
+.main-container {
+  min-height: 100vh;
+  background: #020817;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 100px 20px 40px;
+  position: relative;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.add-fund-btn {
+  position: absolute;
+  top: 90px;
+  right: 35px;
+  background: linear-gradient(135deg, #5263ff, #7c3aed);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 11px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(82, 99, 255, 0.35);
+}
+
+.card-container {
+  width: 100%;
+  background: #111827;
+  border: 1px solid rgba(82, 99, 255, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 0 35px rgba(82, 99, 255, 0.35);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 18px 22px;
+  background: #171d2a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.card-header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.form-container {
+  padding: 24px 22px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-container label {
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  margin-top: 16px;
+}
+
+.form-container input,
+.form-container select {
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid #5263ff;
+  background: #020817;
+  color: #ffffff;
+  padding: 0 15px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+.form-container input::placeholder {
+  color: #9ca3af;
+}
+
+.submit-btn {
+  margin-top: 30px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #5263ff, #7c3aed);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.submit-btn:hover,
+.add-fund-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .main-container {
+    padding-top: 120px;
+  }
+
+  .add-fund-btn {
+    top: 80px;
+    right: 20px;
+  }
+
+  .card-container {
+    max-width: 100%;
+  }
+}

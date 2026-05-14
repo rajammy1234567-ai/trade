@@ -1,0 +1,160 @@
+/* dashProfile.css */
+
+.dash-main-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #020b2c;
+}
+
+/* =========================
+   PROFILE WRAPPER
+========================= */
+
+.dash-profile-wrapper {
+  flex: 1;
+  padding: 120px 40px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.dash-profile-card {
+  width: 100%;
+  max-width: 950px;
+  background: #121a38;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+
+  box-shadow:
+    0 0 40px rgba(110, 119, 255, 0.25),
+    0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.dash-profile-title {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  padding: 28px 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* =========================
+   ROWS
+========================= */
+
+.dash-profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 28px 30px;
+  border-bottom: 1px dashed rgba(255,255,255,0.08);
+}
+
+.border-none {
+  border-bottom: none;
+}
+
+/* =========================
+   LEFT
+========================= */
+
+.dash-profile-left {
+  width: 260px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: #d8d8e8;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dash-profile-left svg {
+  color: #39b7ff;
+  font-size: 20px;
+}
+
+/* =========================
+   RIGHT
+========================= */
+
+.dash-profile-right {
+  flex: 1;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.dash-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.dash-profile-btn {
+  border: none;
+  outline: none;
+  background: linear-gradient(90deg, #27c2ff, #5570ff);
+  color: white;
+
+  padding: 12px 24px;
+  border-radius: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dash-profile-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .dash-profile-row {
+    flex-direction: column;
+  }
+
+  .dash-profile-left {
+    width: 100%;
+  }
+
+  .dash-flex-between {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .dash-profile-wrapper {
+    padding: 100px 20px 20px;
+  }
+
+  .dash-profile-title {
+    font-size: 24px;
+  }
+}
