@@ -1,9 +1,55 @@
 // LoginSignup.jsx
 import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 function LoginSignup() {
   const [isLogin, setIsLogin] = useState(true);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    referralCode: ""
+  });
+  const { login, signup, loading } = useAuth();
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (isLogin) {
+      const result = await login(formData.email, formData.password);
+      if (result.success) {
+        toast.success("Logged in successfully!");
+        navigate("/dashboard");
+      } else {
+        toast.error(result.message);
+      }
+    } else {
+      if (formData.password !== formData.confirmPassword) {
+        return toast.error("Passwords do not match");
+      }
+      const result = await signup({ 
+        name: formData.name, 
+        email: formData.email, 
+        password: formData.password,
+        referralCode: formData.referralCode 
+      });
+      if (result.success) {
+        toast.success("Account created successfully!");
+        navigate("/dashboard");
+      } else {
+        toast.error(result.message);
+      }
+    }
+  };
 
   return (
     <div className="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-dark">
@@ -20,14 +66,18 @@ function LoginSignup() {
           {isLogin ? "Login" : "Sign Up"}
         </h2>
 
-        <form>
+        <form onSubmit={handleSubmit}>
           {!isLogin && (
             <div className="mb-3">
               <label className="form-label">Full Name</label>
               <input
                 type="text"
+                name="name"
+                required
                 className="form-control"
                 placeholder="Enter your name"
+                value={formData.name}
+                onChange={handleChange}
               />
             </div>
           )}
@@ -36,8 +86,12 @@ function LoginSignup() {
             <label className="form-label">Email Address</label>
             <input
               type="email"
+              name="email"
+              required
               className="form-control"
               placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
             />
           </div>
 
@@ -45,24 +99,45 @@ function LoginSignup() {
             <label className="form-label">Password</label>
             <input
               type="password"
+              name="password"
+              required
               className="form-control"
               placeholder="Enter password"
+              value={formData.password}
+              onChange={handleChange}
             />
           </div>
 
           {!isLogin && (
-            <div className="mb-3">
-              <label className="form-label">Confirm Password</label>
-              <input
-                type="password"
-                className="form-control"
-                placeholder="Confirm password"
-              />
-            </div>
+            <>
+              <div className="mb-3">
+                <label className="form-label">Confirm Password</label>
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  required
+                  className="form-control"
+                  placeholder="Confirm password"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="mb-3">
+                <label className="form-label">Referral Code (Optional)</label>
+                <input
+                  type="text"
+                  name="referralCode"
+                  className="form-control"
+                  placeholder="Enter referral code"
+                  value={formData.referralCode}
+                  onChange={handleChange}
+                />
+              </div>
+            </>
           )}
 
-          <button className="btn btn-primary w-100 py-2 fw-bold">
-            {isLogin ? "Login" : "Create Account"}
+          <button className="btn btn-primary w-100 py-2 fw-bold" disabled={loading}>
+            {loading ? "Processing..." : (isLogin ? "Login" : "Create Account")}
           </button>
         </form>
 

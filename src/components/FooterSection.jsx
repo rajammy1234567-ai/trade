@@ -27,7 +27,7 @@ function FooterSection() {
 
             <div className="tradeMetaFooterLogoWrapUnique">
               <img
-                src="https://i.ibb.co/0jQ1ZQ8/logo.png"
+                src="/assets/logo.png"
                 alt="Trade Meta"
                 className="tradeMetaFooterLogoUnique"
               />

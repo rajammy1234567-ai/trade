@@ -1,14 +1,16 @@
-import React from 'react'
+// src/components/pages/ActivateAccount.jsx
+
+import React, { useState } from 'react';
 import DashSidebar from "./DashSidebar";
 import DashNavbar from "./DashNavbar";
-import { useState } from "react";
-import "./activeaccount.css";
-const ActivateAccount = () => {
-  
+import { motion } from "framer-motion";
+import { Zap, Info, Wallet } from "lucide-react";
+import "./dashboard.css";
 
- const [openSidebar, setOpenSidebar] = useState(false);
-   const [form, setForm] = useState({
-    balance: "0",
+const ActivateAccount = () => {
+  const [openSidebar, setOpenSidebar] = useState(false);
+  const [form, setForm] = useState({
+    balance: "0.00",
     userId: "",
     packageType: "",
     amount: "",
@@ -22,84 +24,121 @@ const ActivateAccount = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Activate ID Form:", form);
+    // Add logic for account activation here
   };
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: { y: 0, opacity: 1 }
+  };
+
   return (
-    <>
-               <DashNavbar
-        toggleSidebar={() => setOpenSidebar(true)}
-      />
-
-
-    <div style={{ display: "flex" }}>
-
-        <DashSidebar
-          openSidebar={openSidebar}
-          setOpenSidebar={setOpenSidebar}
-        />
-
-      <button className="add-fund-btn">+ Add Fund</button>
-
-      <div className="card-container">
-        <div className="card-header">
-          <h2>Activate ID</h2>
-        </div>
-
-        <form onSubmit={handleSubmit} className="form-container">
-          <label>Activation Balance:</label>
-          <input
-            type="text"
-            name="balance"
-            value={form.balance}
-            onChange={handleChange}
-          />
-
-          <label>User ID:</label>
-          <input
-            type="text"
-            name="userId"
-            value={form.userId}
-            onChange={handleChange}
-          />
-
-          <label>Package Type: *</label>
-          <select
-            name="packageType"
-            value={form.packageType}
-            onChange={handleChange}
-            required
+    <div className="premium-layout">
+      <DashSidebar openSidebar={openSidebar} setOpenSidebar={setOpenSidebar} />
+      
+      <div className="premium-content-wrapper">
+        <DashNavbar toggleSidebar={() => setOpenSidebar(true)} />
+        
+        <main className="premium-main-content">
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            style={{ maxWidth: '800px', margin: '0 auto' }}
           >
-            <option value="">Select One</option>
-            <option value="basic">Basic</option>
-            <option value="standard">Standard</option>
-            <option value="premium">Premium</option>
-          </select>
+            <motion.div variants={itemVariants} className="mb-10">
+              <h1 style={{ fontSize: '32px', fontWeight: 900, marginBottom: '8px' }}>Activate Account</h1>
+              <p style={{ color: 'var(--text-muted)' }}>Unlock premium trading features by activating your account with a package.</p>
+            </motion.div>
 
-          <label>Amount (Min. 100 Or Multiples of 100): *</label>
-          <input
-            type="number"
-            name="amount"
-            value={form.amount}
-            onChange={handleChange}
-            min="100"
-            step="100"
-            required
-          />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <motion.div variants={itemVariants} className="card-premium" style={{ padding: '20px' }}>
+                <p className="dist-label">Available Balance</p>
+                <h4 style={{ fontSize: '24px', color: 'var(--primary)' }}>${form.balance}</h4>
+              </motion.div>
+              
+              <motion.div variants={itemVariants} className="col-span-2 card-premium" style={{ padding: '20px', background: 'rgba(0, 255, 153, 0.05)', display: 'flex', alignItems: 'center', gap: '16px' }}>
+                <Info size={24} style={{ color: 'var(--primary)' }} />
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
+                  Choose a package and enter the amount. Minimum activation amount is <strong>$100</strong> or multiples of 100.
+                </p>
+              </motion.div>
+            </div>
 
-          <button type="submit" className="submit-btn">
-            Submit
-          </button>
-        </form>
+            <motion.div variants={itemVariants} className="card-premium">
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <label className="ref-code-label">Target User ID</label>
+                    <input 
+                      type="text" 
+                      name="userId" 
+                      placeholder="Enter User ID to activate"
+                      style={{ width: '100%', padding: '14px 18px', background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border)', borderRadius: '14px', color: 'white' }}
+                      value={form.userId} 
+                      onChange={handleChange} 
+                      required
+                    />
+                  </div>
+                  
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <label className="ref-code-label">Package Type</label>
+                    <select
+                      name="packageType"
+                      style={{ width: '100%', padding: '14px 18px', background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border)', borderRadius: '14px', color: 'white', appearance: 'none' }}
+                      value={form.packageType}
+                      onChange={handleChange}
+                      required
+                    >
+                      <option value="" style={{ background: 'var(--bg-card)' }}>Select a Package</option>
+                      <option value="basic" style={{ background: 'var(--bg-card)' }}>Basic Package (1% Daily)</option>
+                      <option value="standard" style={{ background: 'var(--bg-card)' }}>Standard Package (1.5% Daily)</option>
+                      <option value="premium" style={{ background: 'var(--bg-card)' }}>Premium Package (2% Daily)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <label className="ref-code-label">Activation Amount ($)</label>
+                  <input 
+                    type="number" 
+                    name="amount" 
+                    placeholder="e.g. 100, 200, 500"
+                    style={{ width: '100%', padding: '14px 18px', background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border)', borderRadius: '14px', color: 'white', fontSize: '20px', fontWeight: 700 }}
+                    value={form.amount} 
+                    onChange={handleChange} 
+                    min="100"
+                    step="100"
+                    required
+                  />
+                </div>
+
+                <div style={{ padding: '20px', background: 'rgba(255, 255, 255, 0.03)', borderRadius: '16px', border: '1px dotted var(--border)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                    <span style={{ color: 'var(--text-muted)' }}>Package Yield</span>
+                    <span style={{ fontWeight: 700 }}>Variable Daily ROI</span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <span style={{ color: 'var(--text-muted)' }}>Total Amount</span>
+                    <span style={{ fontWeight: 800, color: 'var(--primary)', fontSize: '18px' }}>${form.amount || '0.00'}</span>
+                  </div>
+                </div>
+
+                <button type="submit" className="btn-action btn-action-primary" style={{ height: '60px', fontSize: '18px' }}>
+                  <Zap size={20} /> Activate Account Now
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        </main>
       </div>
     </div>
-
-
-
-      
-    </>
-  )
-}
-
+  );
+};
 
 export default ActivateAccount;
-
-

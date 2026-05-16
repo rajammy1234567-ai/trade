@@ -7,6 +7,10 @@ import {
   Route,
   useLocation
 } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import { Toaster } from 'react-hot-toast';
+import { HelmetProvider } from 'react-helmet-async';
+import ProtectedRoute from "./components/ProtectedRoute";
 
 /* COMPONENTS */
 
@@ -41,155 +45,50 @@ function App() {
   const location = useLocation();
 
   // NAVBAR HIDE ON DASHBOARD
-
- const hideNavbar = ["/dashboard", "/dash-profile", "/activate-account", "/team-package-history" , "/my-direct-team" , "/my-team "] .includes(location.pathname);
+  const dashboardRoutes = ["/dashboard", "/dash-profile", "/activate-account", "/team-package-history", "/my-direct-team", "/my-team", "/my-tree", "/deposit", "/deposit-report", "/transaction-statement", "/withdrawl", "/referal-income", "/cashback-income", "/level-income", "/rewards-income", "/insentive", "/generate-ticket", "/ticket-status"];
+  const hideNavbar = dashboardRoutes.includes(location.pathname);
 
   return (
-    <>
-
-      {/* SHOW NAVBAR */}
-
-      {
-        !hideNavbar && <Navbar />
-      }
-
-      {/* ROUTES */}
-
-      <Routes>
-
-        {/* HOME */}
-
-        <Route
-          path="/"
-          element={<HeroSection />}
-        />
-
-        {/* ABOUT */}
-
-        <Route
-          path="/about"
-          element={<AboutSection />}
-        />
-
-        {/* FAQ */}
-
-        <Route
-          path="/faq"
-          element={<FaqSection />}
-        />
-
-        {/* CONTACT */}
-
-        <Route
-          path="/contact"
-          element={<FooterSection />}
-        />
-
-        {/* LOGIN */}
-
-        <Route
-          path="/login"
-          element={<LoginSection />}
-        />
-
-        {/* DASHBOARD */}
-
-        <Route
-          path="/dashboard"
-          element={<DashboardLayout />}
-        />
-
-
-
-        <Route
-          path="/dash-profile"
-          element={<DashProfile />}
-        />
-
-        <Route
-          path="/activate-account"
-          element={<ActivateAccount />}
-        />
-
-       <Route
-          path="/team-package-history"
-          element={<TeamPackageHistory />}
-        />
+    <HelmetProvider>
+      <AuthProvider>
+        <Toaster position="top-right" />
         
+        {/* SHOW NAVBAR */}
+        {!hideNavbar && <Navbar />}
 
-         <Route
-          path="/my-direct-team"
-          element={<DirectTeam />}
-        />
+        {/* ROUTES */}
+        <Routes>
+          {/* PUBLIC ROUTES */}
+          <Route path="/" element={<HeroSection />} />
+          <Route path="/about" element={<AboutSection />} />
+          <Route path="/faq" element={<FaqSection />} />
+          <Route path="/contact" element={<FooterSection />} />
+          <Route path="/login" element={<LoginSection />} />
+          <Route path="/signup" element={<LoginSection />} />
+          <Route path="/register" element={<LoginSection />} />
 
-         <Route
-          path="/my-team"
-          element={<MyTeam />}
-        />
-
-        <Route
-          path="/my-tree"
-          element={<MyTree/>}
-        />
-
-
-      <Route
-          path="/deposit"
-          element={<Deposit/>}
-        />
-
-         <Route
-          path="/deposit-report"
-          element={<DepositReport/>}
-        />
-
-         <Route
-          path="/transaction-statement"
-          element={<TransactionStatement/>}
-        />
-
-         <Route
-          path="/withdrawl"
-          element={<Withdrawl/>}
-        />
-
-         <Route
-          path="/referal-income"
-          element={<ReferalIncome/>}
-        />
-
-         <Route
-          path="/cashback-income"
-          element={<CashbackIncome/>}
-        />
-
-         <Route
-          path="/level-income"
-          element={<LevelIncome/>}
-        />
-         <Route
-          path="/rewards-income"
-          element={<RewardsIncome/>}
-        />
-         <Route
-          path="/insentive"
-          element={<Insentive/>}
-        />
-         <Route
-          path="/generate-ticket"
-          element={<GenerateTicket/>}
-        />
-
-         <Route
-          path="/ticket-status"
-          element={<TicketStatus/>}
-        />
-        
-        
-
-      </Routes>
-
-    </>
+          {/* PROTECTED ROUTES */}
+          <Route path="/dashboard" element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>} />
+          <Route path="/dash-profile" element={<ProtectedRoute><DashProfile /></ProtectedRoute>} />
+          <Route path="/activate-account" element={<ProtectedRoute><ActivateAccount /></ProtectedRoute>} />
+          <Route path="/team-package-history" element={<ProtectedRoute><TeamPackageHistory /></ProtectedRoute>} />
+          <Route path="/my-direct-team" element={<ProtectedRoute><DirectTeam /></ProtectedRoute>} />
+          <Route path="/my-team" element={<ProtectedRoute><MyTeam /></ProtectedRoute>} />
+          <Route path="/my-tree" element={<ProtectedRoute><MyTree/></ProtectedRoute>} />
+          <Route path="/deposit" element={<ProtectedRoute><Deposit/></ProtectedRoute>} />
+          <Route path="/deposit-report" element={<ProtectedRoute><DepositReport/></ProtectedRoute>} />
+          <Route path="/transaction-statement" element={<ProtectedRoute><TransactionStatement/></ProtectedRoute>} />
+          <Route path="/withdrawl" element={<ProtectedRoute><Withdrawl/></ProtectedRoute>} />
+          <Route path="/referal-income" element={<ProtectedRoute><ReferalIncome/></ProtectedRoute>} />
+          <Route path="/cashback-income" element={<ProtectedRoute><CashbackIncome/></ProtectedRoute>} />
+          <Route path="/level-income" element={<ProtectedRoute><LevelIncome/></ProtectedRoute>} />
+          <Route path="/rewards-income" element={<ProtectedRoute><RewardsIncome/></ProtectedRoute>} />
+          <Route path="/insentive" element={<ProtectedRoute><Insentive/></ProtectedRoute>} />
+          <Route path="/generate-ticket" element={<ProtectedRoute><GenerateTicket/></ProtectedRoute>} />
+          <Route path="/ticket-status" element={<ProtectedRoute><TicketStatus/></ProtectedRoute>} />
+        </Routes>
+      </AuthProvider>
+    </HelmetProvider>
   );
 }
 

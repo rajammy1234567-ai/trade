@@ -15,6 +15,7 @@ function Navbar() {
 
         {/* LOGO */}
         <Link className="tmx-navbar-logo" to="/">
+          <img src="/assets/logo.png" alt="Trade Meta" className="tmx-logo-img" />
           <span className="tmx-logo-green">TRADE</span>
           <span className="tmx-logo-blue">META</span>
         </Link>

@@ -1,0 +1,168 @@
+/* src/components/pages/network/mytree.css */
+
+.tree-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 40px 20px;
+  background: var(--bg-card);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  min-height: 500px;
+  display: flex;
+  justify-content: center;
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tree-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 0 20px;
+}
+
+.node-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  width: 160px;
+  text-align: center;
+  transition: 0.3s;
+  z-index: 2;
+  cursor: pointer;
+  position: relative;
+}
+
+.node-content:hover {
+  border-color: var(--primary);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 255, 153, 0.2);
+}
+
+.node-avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  color: black;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.node-id {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.node-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-status {
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.children {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin-top: 40px;
+}
+
+/* Connection Lines */
+.tree-node::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: var(--border);
+}
+
+.tree-node:first-child:only-child::before {
+  display: none;
+}
+
+.children::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: var(--border);
+}
+
+.children::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: calc(var(--child-start-offset) + 10px);
+  right: calc(var(--child-end-offset) + 10px);
+  height: 2px;
+  background: var(--border);
+}
+
+/* Specific logic for multiple children */
+.tree-node:not(:first-child):not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border);
+}
+
+.tree-node:first-child:not(:only-child)::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  right: 0;
+  height: 2px;
+  background: var(--border);
+}
+
+.tree-node:last-child:not(:only-child)::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  right: 50%;
+  height: 2px;
+  background: var(--border);
+}
+
+/* Empty spot styling */
+.node-content.empty {
+  border-style: dashed;
+  background: transparent;
+  opacity: 0.5;
+}
+
+.node-content.empty .node-avatar {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+}

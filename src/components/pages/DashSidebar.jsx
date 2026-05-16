@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import TeamPackageHistory from "./network/TeamPackageHistory";
+import { useAuth } from "../../context/AuthContext";
 
 import {
   FaTachometerAlt,
@@ -19,11 +19,17 @@ import {
 import "./sidebar.css";
 
 const DashSidebar = ({ openSidebar, setOpenSidebar }) => {
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [openDropdown, setOpenDropdown] = useState(null);
 
   const toggleDropdown = (name) => {
     setOpenDropdown(openDropdown === name ? null : name);
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
   };
 
   return (
@@ -35,7 +41,6 @@ const DashSidebar = ({ openSidebar, setOpenSidebar }) => {
       <div className={`tm-sidebar ${openSidebar ? "mobile-open" : ""}`}>
         <div className="tm-sidebar-header">
           <h2>TRADE META</h2>
-
           <button
             className="tm-close-btn"
             onClick={() => setOpenSidebar(false)}
@@ -45,10 +50,12 @@ const DashSidebar = ({ openSidebar, setOpenSidebar }) => {
         </div>
 
         <div className="tm-user-box">
-          <div className="tm-user-avatar">S</div>
-          <h5>sunaina</h5>
-          <p>ID TM395315</p>
-          <span>Status : Inactive</span>
+          <div className="tm-user-avatar">{user?.name?.charAt(0) || 'U'}</div>
+          <h5>{user?.name || 'User'}</h5>
+          <p>ID: {user?.referralCode || 'N/A'}</p>
+          <span className={user?.isActive ? 'status-active' : 'status-inactive'}>
+            Status : {user?.isActive ? 'Active' : 'Inactive'}
+          </span>
         </div>
 
         <div className="tm-menu">
@@ -83,11 +90,11 @@ const DashSidebar = ({ openSidebar, setOpenSidebar }) => {
               <button onClick={() => navigate("/team-package-history")}>Team Package History</button>
               <button onClick={() => navigate("/my-direct-team")}>My Direct Team</button>
               <button onClick={() => navigate("/my-team")}>My Team</button>
-              <button onClick={() => navigate("/tree-view")}>Tree View</button>
+              <button onClick={() => navigate("/my-tree")}>Tree View</button>
             </div>
           </div>
 
-          <button className="tm-menu-btn">
+          <button className="tm-menu-btn" onClick={() => navigate("/dashboard")}>
             <FaUsers />
             <span>Refer Now</span>
           </button>
@@ -135,7 +142,7 @@ const DashSidebar = ({ openSidebar, setOpenSidebar }) => {
               <button onClick={() => navigate("/referal-income")}>Referal Income</button>
               <button onClick={() => navigate("/cashback-income")}>Cashback Income</button>
               <button onClick={() => navigate("/level-income")}>Level Income</button>
-              <button onClick={() => navigate("/reward-income")}>Rewards Income</button>
+              <button onClick={() => navigate("/rewards-income")}>Rewards Income</button>
               <button onClick={() => navigate("/insentive")}> Royalty Rank Insentive</button>
             </div>
           </div>
@@ -157,7 +164,7 @@ const DashSidebar = ({ openSidebar, setOpenSidebar }) => {
             </div>
           </div>
 
-          <button className="tm-menu-btn logout-btn">
+          <button className="tm-menu-btn logout-btn" onClick={handleLogout}>
             <FaSignOutAlt />
             <span>Logout</span>
           </button>

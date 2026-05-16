@@ -1,368 +1,213 @@
-// src/pages/Dashboard.jsx
+// src/components/pages/DashboardLayout.jsx
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { useAuth } from "../../context/AuthContext";
+import toast from "react-hot-toast";
 
 import {
-  FaUser,
-  FaWallet,
-  FaMoneyBillWave,
-  FaClipboardList,
-  FaBell,
-  FaWhatsapp,
-  FaFacebookF,
-  FaLinkedinIn,
-  FaTwitter,
-  FaEnvelope,
-  FaLink,
-  FaChartPie,
-  FaClock,
-  FaUsers,
-  FaSitemap,
-  FaGift,
-  FaShareAlt,
-  FaLevelUpAlt,
-  FaCrown,
-} from "react-icons/fa";
-
-import "./dashboard.css";
+  Wallet,
+  TrendingUp,
+  Users,
+  Zap,
+  ArrowUpRight,
+  ArrowDownLeft,
+  CircleDollarSign,
+  PieChart,
+  History,
+  ShieldCheck,
+  Copy,
+  ExternalLink,
+  ChevronRight
+} from "lucide-react";
 
 import DashSidebar from "./DashSidebar";
 import DashNavbar from "./DashNavbar";
+import "./dashboard.css";
+
+const StatCard = ({ title, value, icon: Icon, trend, colorClass }) => (
+  <div className="card-premium">
+    <div className="flex justify-between items-start mb-4" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <div className={`stat-icon-wrapper ${colorClass}`}>
+        <Icon size={24} style={{ color: 'inherit' }} />
+      </div>
+      {trend && (
+        <div className={`trend-badge ${trend > 0 ? 'trend-up' : 'trend-down'}`}>
+          {trend > 0 ? '+' : ''}{trend}%
+          {trend > 0 ? <ArrowUpRight size={14} /> : <ArrowDownLeft size={14} />}
+        </div>
+      )}
+    </div>
+    <div>
+      <p className="stat-label">{title}</p>
+      <h3 className="stat-value">{value}</h3>
+    </div>
+  </div>
+);
 
 const DashboardLayout = () => {
-
+  const { user } = useAuth();
   const [openSidebar, setOpenSidebar] = useState(false);
 
+  const copyReferralLink = () => {
+    const link = `${window.location.origin}/signup?ref=${user?.referralCode}`;
+    navigator.clipboard.writeText(link);
+    toast.success("Referral link copied!");
+  };
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } }
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 100 } }
+  };
+
   return (
-    <>
-
-      {/* TOP NAVBAR */}
-      <DashNavbar
-        toggleSidebar={() => setOpenSidebar(true)}
-      />
-
-      <div
-        className="tm-dashboard"
-        style={{ display: "flex" }}
-      >
-
-        {/* SIDEBAR */}
-        <DashSidebar
-          openSidebar={openSidebar}
-          setOpenSidebar={setOpenSidebar}
-        />
-
-        {/* MAIN CONTENT */}
-        <div
-          className="tm-main"
-          style={{
-            width: "100%",
-            padding: "20px",
-          }}
-        >
-
-          {/* TOPBAR */}
-
-          <div className="tm-topbar">
-
-            <h4>Dashboard</h4>
-
-            <div className="tm-top-right">
-
-              <div className="tm-socials">
-                <FaWhatsapp />
-                <FaFacebookF />
-                <FaLinkedinIn />
-                <FaTwitter />
+    <div className="premium-layout">
+      <DashSidebar openSidebar={openSidebar} setOpenSidebar={setOpenSidebar} />
+      
+      <div className="premium-content-wrapper">
+        <DashNavbar toggleSidebar={() => setOpenSidebar(true)} />
+        
+        <main className="premium-main-content">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {/* Header Section */}
+            <motion.div variants={itemVariants} className="header-flex mb-10" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
+              <div>
+                <h1 style={{ fontSize: '36px', fontWeight: 900, marginBottom: '8px' }}>
+                  Welcome back, <span style={{ color: 'var(--primary)' }}>{user?.name || 'Trader'}</span> 👋
+                </h1>
+                <p style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Monitor your trading performance and network growth.</p>
               </div>
-
-              <div className="tm-profile">
-                <span>TM395315</span>
-                <strong>SUNAINA</strong>
+              
+              <div className="referral-box">
+                <div>
+                  <p className="ref-code-label">My Referral Code</p>
+                  <p className="ref-code">{user?.referralCode || 'NOTSET'}</p>
+                </div>
+                <button onClick={copyReferralLink} className="copy-btn" title="Copy Referral Link">
+                  <Copy size={20} />
+                </button>
               </div>
+            </motion.div>
 
-            </div>
-
-          </div>
-
-          {/* WELCOME */}
-
-          <div className="tm-welcome">
-            🚀 Welcome to Trade Meta
-          </div>
-
-          {/* PROFILE INFO */}
-
-          <div className="row g-4 mt-2">
-
-            <div className="col-lg-4">
-              <div className="tm-card">
-                <FaUser className="tm-card-icon" />
-                <p>ID TM395315</p>
-              </div>
-            </div>
-
-            <div className="col-lg-4">
-              <div className="tm-card">
-                <FaEnvelope className="tm-card-icon" />
-                <p>sunaina@gmail.com</p>
-              </div>
-            </div>
-
-            <div className="col-lg-4">
-              <div className="tm-card">
-                <FaLink className="tm-card-icon" />
-                <p>Referral Link Available</p>
-              </div>
-            </div>
-
-          </div>
-
-          {/* BUTTONS */}
-
-          <div className="row g-4 mt-3">
-
-            <div className="col-lg-4">
-              <button className="tm-action-btn blue-btn">
-                Add Fund
+            {/* Quick Actions */}
+            <motion.div variants={itemVariants} className="quick-actions-grid">
+              <button className="btn-action btn-action-primary">
+                <CircleDollarSign size={20} /> Add Funds
               </button>
-            </div>
-
-            <div className="col-lg-4">
-              <button className="tm-action-btn orange-btn">
-                Activate ID
+              <button className="btn-action" style={{ background: 'rgba(255, 165, 0, 0.1)', color: 'orange', border: '1px solid rgba(255, 165, 0, 0.2)' }}>
+                <Zap size={20} /> Activate Account
               </button>
-            </div>
-
-            <div className="col-lg-4">
-              <button className="tm-action-btn blue-btn">
-                Withdrawal
+              <button className="btn-action" style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e', border: '1px solid rgba(34, 197, 94, 0.2)' }}>
+                <ExternalLink size={20} /> Withdraw
               </button>
+              <button className="btn-action btn-action-secondary">
+                <History size={20} /> History
+              </button>
+            </motion.div>
+
+            {/* Main Stats Grid */}
+            <motion.div variants={itemVariants} className="stats-grid">
+              <StatCard 
+                title="Total Balance" 
+                value={`$${user?.balance?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || '0.00'}`} 
+                icon={Wallet} 
+                trend={12.4} 
+                colorClass="text-primary" 
+              />
+              <StatCard 
+                title="Total Earnings" 
+                value={`$${user?.totalEarnings?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || '0.00'}`} 
+                icon={TrendingUp} 
+                trend={8.2} 
+                colorClass="text-secondary" 
+              />
+              <StatCard 
+                title="Direct Referrals" 
+                value={user?.directs || "0"} 
+                icon={Users} 
+                trend={4.5} 
+                colorClass="text-accent" 
+              />
+              <StatCard 
+                title="Team Size" 
+                value={user?.teamSize || "0"} 
+                icon={ShieldCheck} 
+                trend={15.0} 
+                colorClass="text-primary" 
+              />
+            </motion.div>
+
+            {/* Bottom Section */}
+            <div className="bottom-grid">
+              {/* Earning Breakdown */}
+              <motion.div variants={itemVariants} className="card-premium">
+                <div className="flex justify-between items-center mb-8" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
+                  <h3 style={{ fontSize: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <PieChart size={24} style={{ color: 'var(--primary)' }} /> Earning Distribution
+                  </h3>
+                  <button className="text-muted" style={{ fontSize: '13px', background: 'transparent', color: 'var(--text-muted)' }}>View Details <ChevronRight size={14} /></button>
+                </div>
+                
+                <div className="distribution-grid">
+                  {[
+                    { label: 'Referral Income', val: user?.referralEarnings, color: 'var(--primary)' },
+                    { label: 'Level Income', val: user?.levelEarnings, color: 'var(--secondary)' },
+                    { label: 'Cashback Income', val: user?.cashbackEarnings, color: '#fbbf24' },
+                    { label: 'Royalty Incentive', val: user?.royaltyEarnings || 0, color: '#a855f7' }
+                  ].map((item) => (
+                    <div key={item.label} className="dist-card">
+                      <p className="dist-label">{item.label}</p>
+                      <p className="dist-value" style={{ color: item.color }}>
+                        ${item.val?.toLocaleString(undefined, { minimumFractionDigits: 2 }) || '0.00'}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* Account Status Card */}
+              <motion.div variants={itemVariants} className="card-premium" style={{ background: 'linear-gradient(135deg, rgba(0, 255, 153, 0.05) 0%, transparent 100%)' }}>
+                <h3 style={{ fontSize: '20px', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <ShieldCheck size={24} style={{ color: 'var(--primary)' }} /> Account Security
+                </h3>
+                
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'rgba(255, 255, 255, 0.03)', borderRadius: '14px' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)' }}>ACCOUNT STATUS</span>
+                    <span className={user?.isActive ? 'status-active' : 'status-inactive'}>
+                      {user?.isActive ? 'ACTIVE' : 'INACTIVE'}
+                    </span>
+                  </div>
+                  
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'rgba(255, 255, 255, 0.03)', borderRadius: '14px' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)' }}>KYC VERIFICATION</span>
+                    <span style={{ fontSize: '11px', fontWeight: 700, padding: '4px 12px', background: 'rgba(251, 191, 36, 0.1)', color: '#fbbf24', borderRadius: '50px' }}>PENDING</span>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: '30px' }}>
+                  <button className="btn-action btn-action-primary" style={{ width: '100%' }}>
+                    Complete KYC Verification
+                  </button>
+                  <p style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'center', marginTop: '12px' }}>
+                    Verification helps protect your funds and increase withdrawal limits.
+                  </p>
+                </div>
+              </motion.div>
             </div>
-
-          </div>
-
-          {/* NOTIFICATIONS */}
-
-          <div className="tm-notification mt-5">
-
-            <h5>
-              <FaBell /> Notifications
-            </h5>
-
-            <div className="tm-notification-box"></div>
-
-          </div>
-
-          {/* WALLET OVERVIEW */}
-
-          <div className="mt-5">
-
-            <h5 className="tm-section-title">
-              <FaWallet /> Wallet Overview
-            </h5>
-
-            <div className="row g-4 mt-2">
-
-              <div className="col-lg-3 col-md-6">
-                <div className="tm-wallet-card blue-gradient">
-                  <FaWallet />
-                  <h6>Earning Balance</h6>
-                  <h3>$0.00</h3>
-                </div>
-              </div>
-
-              <div className="col-lg-3 col-md-6">
-                <div className="tm-wallet-card yellow-gradient">
-                  <FaChartPie />
-                  <h6>Activation Balance</h6>
-                  <h3>$0.00</h3>
-                </div>
-              </div>
-
-              <div className="col-lg-3 col-md-6">
-                <div className="tm-wallet-card pink-gradient">
-                  <FaClipboardList />
-                  <h6>Investment</h6>
-                  <h3>$0</h3>
-                </div>
-              </div>
-
-              <div className="col-lg-3 col-md-6">
-                <div className="tm-wallet-card purple-gradient">
-                  <FaClock />
-                  <h6>Per Day</h6>
-                  <h3>$0.00</h3>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* EARNING CAPPING */}
-
-          <div className="tm-meter-section mt-5">
-
-            <h5 className="tm-section-title">
-              💰 Earning Capping Meter
-            </h5>
-
-            <div className="tm-meter-box">
-
-              <div className="tm-meter-circle">
-
-                <div className="tm-inner-circle">
-
-                  <p>Your Earn Capping</p>
-
-                  <h4>$0</h4>
-
-                  <span>Your Earning</span>
-
-                  <h5>$0</h5>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* NETWORK METRICS */}
-
-          <div className="mt-5">
-
-            <h5 className="tm-section-title">
-              👥 Network Metrics
-            </h5>
-
-            <div className="row g-4 mt-2">
-
-              <div className="col-lg-2 col-md-4 col-6">
-                <div className="tm-small-card pink-card">
-                  <FaCrown />
-                  <h6>Reward Rank</h6>
-                  <p>N/A</p>
-                </div>
-              </div>
-
-              <div className="col-lg-2 col-md-4 col-6">
-                <div className="tm-small-card blue-card">
-                  <FaUsers />
-                  <h6>Directs</h6>
-                  <p>0 / 0</p>
-                </div>
-              </div>
-
-              <div className="col-lg-2 col-md-4 col-6">
-                <div className="tm-small-card red-card">
-                  <FaSitemap />
-                  <h6>Total Team</h6>
-                  <p>0 / 0</p>
-                </div>
-              </div>
-
-              <div className="col-lg-2 col-md-4 col-6">
-                <div className="tm-small-card green-card">
-                  <FaShareAlt />
-                  <h6>Leg A</h6>
-                  <p>$0.00</p>
-                </div>
-              </div>
-
-              <div className="col-lg-2 col-md-4 col-6">
-                <div className="tm-small-card orange-card">
-                  <FaShareAlt />
-                  <h6>Leg B</h6>
-                  <p>$0.00</p>
-                </div>
-              </div>
-
-              <div className="col-lg-2 col-md-4 col-6">
-                <div className="tm-small-card purple-card">
-                  <FaShareAlt />
-                  <h6>Leg C</h6>
-                  <p>$0.00</p>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* EARNING FLOW */}
-
-          <div className="mt-5">
-
-            <h5 className="tm-section-title">
-              💸 Earning Flow
-            </h5>
-
-            <div className="row g-4 mt-2">
-
-              <div className="col-lg col-md-6">
-                <div className="tm-flow-card flow1">
-                  <FaShareAlt />
-                  <h6>Referral</h6>
-                  <h4>$0.00</h4>
-                </div>
-              </div>
-
-              <div className="col-lg col-md-6">
-                <div className="tm-flow-card flow2">
-                  <FaMoneyBillWave />
-                  <h6>Cashback</h6>
-                  <h4>$0.00</h4>
-                </div>
-              </div>
-
-              <div className="col-lg col-md-6">
-                <div className="tm-flow-card flow3">
-                  <FaLevelUpAlt />
-                  <h6>Level</h6>
-                  <h4>$0.00</h4>
-                </div>
-              </div>
-
-              <div className="col-lg col-md-6">
-                <div className="tm-flow-card flow4">
-                  <FaGift />
-                  <h6>Reward</h6>
-                  <h4>$0.00</h4>
-                </div>
-              </div>
-
-              <div className="col-lg col-md-6">
-                <div className="tm-flow-card flow5">
-                  <FaCrown />
-                  <h6>Royalty Rank Incentive</h6>
-                  <h4>$0.00</h4>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* PACKAGE HISTORY */}
-
-          <div className="mt-5 mb-5">
-
-            <h5 className="tm-section-title">
-              📦 Package History
-            </h5>
-
-            <div className="tm-notification-box"></div>
-
-          </div>
-
-        </div>
-
+          </motion.div>
+        </main>
       </div>
-
-    </>
+    </div>
   );
 };
 
