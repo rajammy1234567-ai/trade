@@ -44,6 +44,7 @@ app.use('/api/v1/users', require('./routes/userRoutes'));
 // app.use('/api/v1/transactions', require('./routes/transactionRoutes'));
 app.use('/api/v1/payment', require('./routes/PaymentRoutes'));
 app.use('/api/v1/transactions', require('./routes/transactionRoutes'));
+app.use('/api/v1/withdrawals', require('./routes/withdrawalRoutes'));
 
 // Root route
 app.get('/', (req, res) => {

@@ -132,7 +132,7 @@ const DashboardLayout = () => {
               <button onClick={() => Navigate("/activate-account")} className="btn-action" style={{ background: 'rgba(255, 165, 0, 0.1)', color: 'orange', border: '1px solid rgba(255, 165, 0, 0.2)' }}>
                 <Zap size={20} /> Activate Id
               </button>
-              <button className="btn-action" style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e', border: '1px solid rgba(34, 197, 94, 0.2)' }}>
+              <button onClick={() => Navigate("/withdrawl")} className="btn-action" style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e', border: '1px solid rgba(34, 197, 94, 0.2)' }}>
                 <ExternalLink size={20} /> Withdraw
               </button>
               <button className="btn-action btn-action-secondary">

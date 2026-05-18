@@ -45,7 +45,7 @@ function App() {
   const location = useLocation();
 
   // NAVBAR HIDE ON DASHBOARD
-  const dashboardRoutes = ["/dashboard", "/dash-profile", "/add-funds", "/activate-account", "/team-package-history", "/my-direct-team", "/my-team", "/my-tree", "/deposit", "/deposit-report", "/transaction-statement", "/withdrawl", "/referal-income", "/cashback-income", "/level-income", "/rewards-income", "/insentive", "/generate-ticket", "/ticket-status"];
+  const dashboardRoutes = ["/dashboard", "/dash-profile", "/add-funds", "/activate-account", "/team-package-history", "/my-direct-team", "/my-team", "/my-tree", "/deposit", "/deposit-report", "/transaction-statement", "/withdrawl", "/withdrawl-report", "/referal-income", "/cashback-income", "/level-income", "/rewards-income", "/insentive", "/generate-ticket", "/ticket-status"];
   const hideNavbar = dashboardRoutes.includes(location.pathname);
 
   return (
@@ -79,6 +79,7 @@ function App() {
           <Route path="/deposit-report" element={<ProtectedRoute><DepositReport/></ProtectedRoute>} />
           <Route path="/transaction-statement" element={<ProtectedRoute><TransactionStatement/></ProtectedRoute>} />
           <Route path="/withdrawl" element={<ProtectedRoute><Withdrawl/></ProtectedRoute>} />
+          <Route path="/withdrawl-report" element={<ProtectedRoute><WithdrawlReport /></ProtectedRoute>} />
           <Route path="/referal-income" element={<ProtectedRoute><ReferalIncome/></ProtectedRoute>} />
           <Route path="/cashback-income" element={<ProtectedRoute><CashbackIncome/></ProtectedRoute>} />
           <Route path="/level-income" element={<ProtectedRoute><LevelIncome/></ProtectedRoute>} />
