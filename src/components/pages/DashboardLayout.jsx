@@ -52,10 +52,20 @@ const DashboardLayout = () => {
 
   const Navigate = useNavigate();
 
+  const userId = user?._id || user?.id;
+
   const copyReferralLink = () => {
-    const link = `${window.location.origin}/signup?ref=${user?.referralCode}`;
+    const ref = userId || user?.referralCode;
+    const link = `${window.location.origin}/signup?ref=${ref}`;
     navigator.clipboard.writeText(link);
     toast.success("Referral link copied!");
+  };
+
+  const copyUserId = () => {
+    if (userId) {
+      navigator.clipboard.writeText(userId);
+      toast.success("User ID copied!");
+    }
   };
 
   const containerVariants = {
@@ -90,24 +100,37 @@ const DashboardLayout = () => {
                 <p style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Monitor your trading performance and network growth.</p>
               </div>
               
-              <div className="referral-box">
-                <div>
-                  <p className="ref-code-label">My Referral Code</p>
-                  <p className="ref-code">{user?.referralCode || 'NOTSET'}</p>
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                <div className="referral-box">
+                  <div>
+                    <p className="ref-code-label">My User ID (for referrals)</p>
+                    <p className="ref-code" style={{ fontSize: '13px' }} title={userId}>
+                      {userId ? `${userId.slice(0, 8)}…${userId.slice(-6)}` : '—'}
+                    </p>
+                  </div>
+                  <button onClick={copyUserId} className="copy-btn" title="Copy User ID">
+                    <Copy size={20} />
+                  </button>
                 </div>
-                <button onClick={copyReferralLink} className="copy-btn" title="Copy Referral Link">
-                  <Copy size={20} />
-                </button>
+                <div className="referral-box">
+                  <div>
+                    <p className="ref-code-label">Referral Code</p>
+                    <p className="ref-code">{user?.referralCode || 'NOTSET'}</p>
+                  </div>
+                  <button onClick={copyReferralLink} className="copy-btn" title="Copy Referral Link">
+                    <Copy size={20} />
+                  </button>
+                </div>
               </div>
             </motion.div>
 
             {/* Quick Actions */}
             <motion.div variants={itemVariants} className="quick-actions-grid">
-              <button className="btn-action btn-action-primary">
+              <button onClick={() => Navigate("/add-funds")} className="btn-action btn-action-primary" >
                 <CircleDollarSign size={20} /> Add Funds
               </button>
-              <button  onClick = {() => Navigate("/activate-account")}className="btn-action" style={{ background: 'rgba(255, 165, 0, 0.1)', color: 'orange', border: '1px solid rgba(255, 165, 0, 0.2)' }}>
-                <Zap size={20} /> Activate Account
+              <button onClick={() => Navigate("/activate-account")} className="btn-action" style={{ background: 'rgba(255, 165, 0, 0.1)', color: 'orange', border: '1px solid rgba(255, 165, 0, 0.2)' }}>
+                <Zap size={20} /> Activate Id
               </button>
               <button className="btn-action" style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e', border: '1px solid rgba(34, 197, 94, 0.2)' }}>
                 <ExternalLink size={20} /> Withdraw
@@ -135,7 +158,7 @@ const DashboardLayout = () => {
               />
               <StatCard 
                 title="Direct Referrals" 
-                value={user?.directs || "0"} 
+                value={user?.directReferrals ?? "0"} 
                 icon={Users} 
                 trend={4.5} 
                 colorClass="text-accent" 

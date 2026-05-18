@@ -11,8 +11,6 @@ import { AuthProvider } from "./context/AuthContext";
 import { Toaster } from 'react-hot-toast';
 import { HelmetProvider } from 'react-helmet-async';
 import ProtectedRoute from "./components/ProtectedRoute";
-import "react-toastify/dist/ReactToastify.css";
-
 /* COMPONENTS */
 
 import Navbar from "./components/Navbar";
@@ -24,6 +22,7 @@ import LoginSection from "./components/LoginSection";
 import DashboardLayout from "./components/pages/DashboardLayout";
 import DashProfile from "./components/pages/DashProfile";
 import ActivateAccount from "./components/pages/ActivateAccount";
+import AddFundsPage from "./components/pages/AddFundsPage";
 import TeamPackageHistory from "./components/pages/network/TeamPackageHistory";
 import DirectTeam from "./components/pages/network/DirectTeam";
 import MyTeam from "./components/pages/network/MyTeam";
@@ -46,7 +45,7 @@ function App() {
   const location = useLocation();
 
   // NAVBAR HIDE ON DASHBOARD
-  const dashboardRoutes = ["/dashboard", "/dash-profile", "/activate-account", "/team-package-history", "/my-direct-team", "/my-team", "/my-tree", "/deposit", "/deposit-report", "/transaction-statement", "/withdrawl", "/referal-income", "/cashback-income", "/level-income", "/rewards-income", "/insentive", "/generate-ticket", "/ticket-status"];
+  const dashboardRoutes = ["/dashboard", "/dash-profile", "/add-funds", "/activate-account", "/team-package-history", "/my-direct-team", "/my-team", "/my-tree", "/deposit", "/deposit-report", "/transaction-statement", "/withdrawl", "/referal-income", "/cashback-income", "/level-income", "/rewards-income", "/insentive", "/generate-ticket", "/ticket-status"];
   const hideNavbar = dashboardRoutes.includes(location.pathname);
 
   return (
@@ -71,6 +70,7 @@ function App() {
           <Route path="/dashboard" element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>} />
           <Route path="/dash-profile" element={<ProtectedRoute><DashProfile /></ProtectedRoute>} />
           <Route path="/activate-account" element={<ProtectedRoute><ActivateAccount /></ProtectedRoute>} />
+          <Route path="/add-funds" element={<ProtectedRoute><AddFundsPage /></ProtectedRoute>} />
           <Route path="/team-package-history" element={<ProtectedRoute><TeamPackageHistory /></ProtectedRoute>} />
           <Route path="/my-direct-team" element={<ProtectedRoute><DirectTeam /></ProtectedRoute>} />
           <Route path="/my-team" element={<ProtectedRoute><MyTeam /></ProtectedRoute>} />

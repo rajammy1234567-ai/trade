@@ -5,7 +5,7 @@ import DashSidebar from "./DashSidebar";
 import DashNavbar from "./DashNavbar";
 import { motion } from "framer-motion";
 import { Zap, Info, Wallet } from "lucide-react";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import "./dashboard.css";
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';  
@@ -16,13 +16,12 @@ const ActivateAccount = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
    const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
-    balance: "0.00",
     userId: "",
     packageType: "",
     amount: "",
   });
 
-  const user = useAuth();
+  const { user, refreshUser } = useAuth();
 
    const handlePayment = async () => {
   try {
@@ -42,22 +41,24 @@ const ActivateAccount = () => {
 
       handler: async function (response) {
         try {
-          const verifyRes = await api.post("/payment/verify-payment", {
+          await api.post("/payment/verify-payment", {
             razorpay_order_id: response.razorpay_order_id,
             razorpay_payment_id: response.razorpay_payment_id,
             razorpay_signature: response.razorpay_signature,
+            amount: Number(form.amount),
+            packageType: form.packageType,
           });
 
-          toast.success("Payment Successful");
-          console.log(verifyRes.data);
-          localStorage.setItem("accountStatus", "active");
+          if (refreshUser) await refreshUser();
 
-         setTimeout(() => {
-        navigate("/dashboard");
-      }, 1500);
+          toast.success("Account activated successfully!");
+
+          setTimeout(() => {
+            navigate("/transaction-statement");
+          }, 1500);
 
         } catch (err) {
-          toast.error("Payment Verification Failed");
+          toast.error(err.response?.data?.message || "Payment verification failed");
         }
       },
 
@@ -125,7 +126,7 @@ const ActivateAccount = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <motion.div variants={itemVariants} className="card-premium" style={{ padding: '20px' }}>
                 <p className="dist-label">Available Balance</p>
-                <h4 style={{ fontSize: '24px', color: 'var(--primary)' }}>Rs {form.balance}</h4>
+                <h4 style={{ fontSize: '24px', color: 'var(--primary)' }}>Rs {(user?.balance ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</h4>
               </motion.div>
               
               <motion.div variants={itemVariants} className="col-span-2 card-premium" style={{ padding: '20px', background: 'rgba(0, 255, 153, 0.05)', display: 'flex', alignItems: 'center', gap: '16px' }}>

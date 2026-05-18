@@ -1,22 +1,30 @@
 // LoginSignup.jsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useAuth } from "../context/AuthContext";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
 
 function LoginSignup() {
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const isLogin = location.pathname === "/login";
+  const refFromUrl = searchParams.get("ref") || "";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
-    referralCode: ""
+    referralCode: refFromUrl,
   });
   const { login, signup, loading } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isLogin && refFromUrl) {
+      setFormData((prev) => ({ ...prev, referralCode: refFromUrl }));
+    }
+  }, [isLogin, refFromUrl]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -124,12 +132,12 @@ function LoginSignup() {
                 />
               </div>
               <div className="mb-3">
-                <label className="form-label">Referral Code (Optional)</label>
+                <label className="form-label">Referral Code / User ID (Optional)</label>
                 <input
                   type="text"
                   name="referralCode"
                   className="form-control"
-                  placeholder="Enter referral code"
+                  placeholder="Enter referral code or sponsor User ID"
                   value={formData.referralCode}
                   onChange={handleChange}
                 />
