@@ -2,11 +2,12 @@
 import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 
 function LoginSignup() {
-  const [isLogin, setIsLogin] = useState(true);
+  const location = useLocation();
+  const isLogin = location.pathname === "/login";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -149,7 +150,7 @@ function LoginSignup() {
           </span>
 
           <button
-            onClick={() => setIsLogin(!isLogin)}
+            onClick={() => navigate(isLogin ? "/signup" : "/login")}
             className="btn btn-link text-info text-decoration-none"
           >
             {isLogin ? "Sign Up" : "Login"}

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useAuth } from "../../context/AuthContext";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 import {
   Wallet,
@@ -48,6 +49,8 @@ const StatCard = ({ title, value, icon: Icon, trend, colorClass }) => (
 const DashboardLayout = () => {
   const { user } = useAuth();
   const [openSidebar, setOpenSidebar] = useState(false);
+
+  const Navigate = useNavigate();
 
   const copyReferralLink = () => {
     const link = `${window.location.origin}/signup?ref=${user?.referralCode}`;
@@ -103,7 +106,7 @@ const DashboardLayout = () => {
               <button className="btn-action btn-action-primary">
                 <CircleDollarSign size={20} /> Add Funds
               </button>
-              <button className="btn-action" style={{ background: 'rgba(255, 165, 0, 0.1)', color: 'orange', border: '1px solid rgba(255, 165, 0, 0.2)' }}>
+              <button  onClick = {() => Navigate("/activate-account")}className="btn-action" style={{ background: 'rgba(255, 165, 0, 0.1)', color: 'orange', border: '1px solid rgba(255, 165, 0, 0.2)' }}>
                 <Zap size={20} /> Activate Account
               </button>
               <button className="btn-action" style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e', border: '1px solid rgba(34, 197, 94, 0.2)' }}>
@@ -118,7 +121,7 @@ const DashboardLayout = () => {
             <motion.div variants={itemVariants} className="stats-grid">
               <StatCard 
                 title="Total Balance" 
-                value={`$${user?.balance?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || '0.00'}`} 
+                value={`Rs ${user?.balance?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || '0.00'}`} 
                 icon={Wallet} 
                 trend={12.4} 
                 colorClass="text-primary" 

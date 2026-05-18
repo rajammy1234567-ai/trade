@@ -57,7 +57,7 @@ export const AuthProvider = ({ children }) => {
             setLoading(false);
         }
     };
-
+    
     const logout = () => {
         localStorage.removeItem('token');
         setUser(null);

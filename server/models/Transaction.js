@@ -10,6 +10,11 @@ const transactionSchema = new mongoose.Schema({
         type: Number,
         required: [true, 'Please provide transaction amount']
     },
+    orderId: String,
+
+    paymentId: String,
+
+    signature: String,
     type: {
         type: String,
         enum: ['deposit', 'withdrawal', 'referral_income', 'level_income', 'cashback_income', 'reward', 'incentive'],

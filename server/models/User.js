@@ -71,7 +71,8 @@ const userSchema = new mongoose.Schema({
     createdAt: {
         type: Date,
         default: Date.now
-    }
+    },
+    activatedAt: Date,
 }, {
     toJSON: { virtuals: true },
     toObject: { virtuals: true }

@@ -11,6 +11,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { Toaster } from 'react-hot-toast';
 import { HelmetProvider } from 'react-helmet-async';
 import ProtectedRoute from "./components/ProtectedRoute";
+import "react-toastify/dist/ReactToastify.css";
 
 /* COMPONENTS */
 
@@ -65,7 +66,6 @@ function App() {
           <Route path="/contact" element={<FooterSection />} />
           <Route path="/login" element={<LoginSection />} />
           <Route path="/signup" element={<LoginSection />} />
-          <Route path="/register" element={<LoginSection />} />
 
           {/* PROTECTED ROUTES */}
           <Route path="/dashboard" element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>} />

@@ -3,12 +3,25 @@ import "./hero.css";
 import AboutSection from "./AboutSection";
 import FooterSection from "./FooterSection";
 import FaqSection from "./FaqSection";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from '../context/AuthContext';
 
 function HeroSection() {
+
+  const navigate = useNavigate();
+  const { user } = useAuth();
+
+  const handleRegister = () => {
+    if (user) {
+      navigate("/dashboard"); 
+    } else {
+      navigate("/login");
+    }
+  };
+
   return (
        <>
-       
-
+  
     <section id="home" className="tmx-hero-wrapper">
 
       {/* BACKGROUND EFFECTS */}
@@ -45,8 +58,8 @@ function HeroSection() {
               {/* BUTTONS */}
               <div className="tmx-hero-buttons">
 
-                <button className="tmx-register-btn">
-                  Register Now
+                <button className="tmx-register-btn" onClick={handleRegister}>
+                 {user ? "Get Started" : "Register Now"}
                 </button>
 
                 <button className="tmx-demo-btn">

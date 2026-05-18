@@ -6,6 +6,7 @@ const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
 const { errorMiddleware, notFound } = require('./middleware/errorMiddleware');
 
+
 const app = express();
 
 // CORS
@@ -40,7 +41,8 @@ app.use(cookieParser());
 // Routes
 app.use('/api/v1/auth', require('./routes/authRoutes'));
 app.use('/api/v1/users', require('./routes/userRoutes'));
-app.use('/api/v1/transactions', require('./routes/transactionRoutes'));
+// app.use('/api/v1/transactions', require('./routes/transactionRoutes'));
+app.use('/api/v1/payment', require('./routes/PaymentRoutes'));
 
 // Root route
 app.get('/', (req, res) => {

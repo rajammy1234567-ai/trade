@@ -5,16 +5,82 @@ import DashSidebar from "./DashSidebar";
 import DashNavbar from "./DashNavbar";
 import { motion } from "framer-motion";
 import { Zap, Info, Wallet } from "lucide-react";
+import { toast } from "react-toastify";
 import "./dashboard.css";
+import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';  
+import { useNavigate } from 'react-router-dom';
 
 const ActivateAccount = () => {
+  const navigate = useNavigate();
   const [openSidebar, setOpenSidebar] = useState(false);
+   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     balance: "0.00",
     userId: "",
     packageType: "",
     amount: "",
   });
+
+  const user = useAuth();
+
+   const handlePayment = async () => {
+  try {
+    const { data } = await api.post("/payment/create-order", {
+      amount: form.amount,
+    });
+
+    console.log(data);
+
+    const options = {
+      key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+      amount: data.order.amount,
+      currency: data.order.currency,
+      name: "TradeMeta",
+      description: "Account Activation",
+      order_id: data.order.id,
+
+      handler: async function (response) {
+        try {
+          const verifyRes = await api.post("/payment/verify-payment", {
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+          });
+
+          toast.success("Payment Successful");
+          console.log(verifyRes.data);
+          localStorage.setItem("accountStatus", "active");
+
+         setTimeout(() => {
+        navigate("/dashboard");
+      }, 1500);
+
+        } catch (err) {
+          toast.error("Payment Verification Failed");
+        }
+      },
+
+      prefill: {
+        name: user?.name,
+        email: user?.email,
+      },
+
+      theme: {
+        color: "#3399cc",
+      },
+    };
+
+    const razorpay = new window.Razorpay(options);
+
+    razorpay.open();
+
+  } catch (error) {
+    console.log(error);
+    toast.error("Something went wrong");
+  }
+};
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -59,13 +125,13 @@ const ActivateAccount = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <motion.div variants={itemVariants} className="card-premium" style={{ padding: '20px' }}>
                 <p className="dist-label">Available Balance</p>
-                <h4 style={{ fontSize: '24px', color: 'var(--primary)' }}>${form.balance}</h4>
+                <h4 style={{ fontSize: '24px', color: 'var(--primary)' }}>Rs {form.balance}</h4>
               </motion.div>
               
               <motion.div variants={itemVariants} className="col-span-2 card-premium" style={{ padding: '20px', background: 'rgba(0, 255, 153, 0.05)', display: 'flex', alignItems: 'center', gap: '16px' }}>
                 <Info size={24} style={{ color: 'var(--primary)' }} />
                 <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-                  Choose a package and enter the amount. Minimum activation amount is <strong>$100</strong> or multiples of 100.
+                  Choose a package and enter the amount. Minimum activation amount is <strong>Rs.100</strong> or multiples of 100.
                 </p>
               </motion.div>
             </div>
@@ -104,7 +170,7 @@ const ActivateAccount = () => {
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label className="ref-code-label">Activation Amount ($)</label>
+                  <label className="ref-code-label">Activation Amount </label>
                   <input 
                     type="number" 
                     name="amount" 
@@ -125,12 +191,16 @@ const ActivateAccount = () => {
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: 'var(--text-muted)' }}>Total Amount</span>
-                    <span style={{ fontWeight: 800, color: 'var(--primary)', fontSize: '18px' }}>${form.amount || '0.00'}</span>
+                    <span style={{ fontWeight: 800, color: 'var(--primary)', fontSize: '18px' }}>Rs {form.amount || '0.00'}</span>
                   </div>
                 </div>
 
-                <button type="submit" className="btn-action btn-action-primary" style={{ height: '60px', fontSize: '18px' }}>
-                  <Zap size={20} /> Activate Account Now
+                <button onClick={handlePayment} disabled={loading} className="btn-action btn-action-primary" style={{ height: '60px', fontSize: '18px' }}>
+                  <Zap size={20} /> {
+          loading
+          ? "Processing..."
+          : "Activate Account Now"
+        }
                 </button>
               </form>
             </motion.div>
