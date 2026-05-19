@@ -59,6 +59,17 @@ const DashSidebar = ({ openSidebar, setOpenSidebar }) => {
         </div>
 
         <div className="tm-menu">
+          {user?.role === 'admin' && (
+            <button
+              className="tm-menu-btn"
+              onClick={() => navigate("/admin-portal")}
+              style={{ background: 'rgba(249, 115, 22, 0.15)', color: '#f97316', borderLeft: '4px solid #f97316', fontWeight: 'bold' }}
+            >
+              <FaNetworkWired style={{ color: '#f97316' }} />
+              <span>Admin Portal</span>
+            </button>
+          )}
+
           <button
             className="tm-menu-btn active"
             onClick={() => navigate("/dashboard")}

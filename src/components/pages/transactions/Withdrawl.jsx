@@ -93,7 +93,7 @@ export default function Withdrawl() {
                   Withdraw Earnings
                 </h1>
                 <p style={{ color: "var(--text-muted)", fontSize: "14px" }}>
-                  Withdraw only on 6th & 21st Â· Min balance â‚¹300
+                  Withdraw only on 6th & 21st · Min balance ₹300
                 </p>
               </motion.div>
               <button
@@ -114,13 +114,13 @@ export default function Withdrawl() {
                 </span>
               </motion.div>
               <p style={{ fontSize: "32px", fontWeight: 900, color: "var(--primary)" }}>
-                â‚¹{(user?.balance ?? eligibility?.balance ?? 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                ₹{(user?.balance ?? eligibility?.balance ?? 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
               </p>
             </motion.div>
 
             {checking ? (
               <motion.div className="card-premium" style={{ padding: "40px", textAlign: "center", color: "var(--text-muted)" }}>
-                Checking eligibilityâ€¦
+                Checking eligibility...
               </motion.div>
             ) : eligibility?.canWithdraw ? (
               <motion.div className="card-premium" style={{ padding: "24px" }}>
@@ -138,13 +138,13 @@ export default function Withdrawl() {
                 >
                   <CheckCircle2 size={20} style={{ color: "#22c55e" }} />
                   <span style={{ fontSize: "14px", color: "#22c55e", fontWeight: 600 }}>
-                    Today is a withdrawal day â€” you can withdraw now!
+                    Today is a withdrawal day — you can withdraw now!
                   </span>
                 </motion.div>
                 <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                   <motion.div>
                     <label className="ref-code-label" style={{ display: "block", marginBottom: "8px" }}>
-                      Withdrawal Amount (min â‚¹{eligibility.minWithdrawAmount})
+                      Withdrawal Amount (min ₹{eligibility.minWithdrawAmount})
                     </label>
                     <input
                       type="number"
@@ -153,7 +153,7 @@ export default function Withdrawl() {
                       step="1"
                       value={amount}
                       onChange={(e) => setAmount(e.target.value)}
-                      placeholder={`Min â‚¹${eligibility.minWithdrawAmount}`}
+                      placeholder={`Min ₹${eligibility.minWithdrawAmount}`}
                       required
                       style={{
                         width: "100%",
@@ -193,7 +193,7 @@ export default function Withdrawl() {
                     }}
                   >
                     <p style={{ marginBottom: "6px" }}>
-                      <strong style={{ color: "white" }}>Wallet:</strong> {user?.walletAddress || "â€”"}
+                      <strong style={{ color: "white" }}>Wallet:</strong> {user?.walletAddress || "—"}
                     </p>
                     <p>Amount will be sent to your saved wallet address after approval.</p>
                   </motion.div>
@@ -210,7 +210,7 @@ export default function Withdrawl() {
                     }}
                   >
                     <ArrowDownLeft size={20} />
-                    {loading ? "Processingâ€¦" : "Request Withdrawal"}
+                    {loading ? "Processing..." : "Request Withdrawal"}
                   </button>
                 </form>
               </motion.div>
@@ -224,7 +224,7 @@ export default function Withdrawl() {
                     </p>
                     <p style={{ fontSize: "14px", color: "var(--text-muted)", lineHeight: 1.6 }}>
                       {eligibility?.reason ||
-                        "Withdrawals are only on the 6th and 21st with minimum â‚¹300 balance."}
+                        "Withdrawals are only on the 6th and 21st with minimum ₹300 balance."}
                     </p>
                   </motion.div>
                 </motion.div>
@@ -249,9 +249,9 @@ export default function Withdrawl() {
                   <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
                     Balance:{" "}
                     <strong style={{ color: (eligibility?.balance ?? 0) >= 300 ? "#22c55e" : "#ef4444" }}>
-                      â‚¹{(eligibility?.balance ?? 0).toLocaleString("en-IN")}
+                      ₹{(eligibility?.balance ?? 0).toLocaleString("en-IN")}
                     </strong>{" "}
-                    (min â‚¹300)
+                    (min ₹300)
                   </p>
                   {!eligibility?.hasWallet && (
                     <button

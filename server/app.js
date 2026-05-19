@@ -6,59 +6,65 @@ const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
 const { errorMiddleware, notFound } = require('./middleware/errorMiddleware');
 
-
 const app = express();
 
-// CORS
+// ================= CORS =================
 app.use(cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
-    credentials: true
+    origin: true, // allow all origins in development
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
-// Security HTTP headers
+// Handle preflight requests
+// app.options(cors());
+
+// ================= SECURITY =================
 app.use(helmet({
     crossOriginResourcePolicy: false,
+    crossOriginOpenerPolicy: false
 }));
 
-// Development logging
+// ================= LOGGING =================
 if (process.env.NODE_ENV === 'development') {
     app.use(morgan('dev'));
 }
 
-// Limit requests from same API
+// ================= RATE LIMIT =================
 const limiter = rateLimit({
     max: 100,
     windowMs: 60 * 60 * 1000,
     message: 'Too many requests from this IP, please try again in an hour!'
 });
+
 app.use('/api', limiter);
 
-// Body parser, reading data from body into req.body
+// ================= BODY PARSER =================
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 app.use(cookieParser());
 
-// Routes
+// ================= ROUTES =================
 app.use('/api/v1/auth', require('./routes/authRoutes'));
 app.use('/api/v1/users', require('./routes/userRoutes'));
-// app.use('/api/v1/transactions', require('./routes/transactionRoutes'));
 app.use('/api/v1/payment', require('./routes/PaymentRoutes'));
 app.use('/api/v1/transactions', require('./routes/transactionRoutes'));
 app.use('/api/v1/withdrawals', require('./routes/withdrawalRoutes'));
 
-// Root route
+// ================= ROOT =================
 app.get('/', (req, res) => {
     res.json({ message: 'API is running...' });
 });
 
-// Error Handling
+// ================= ERROR HANDLING =================
 app.use(notFound);
-// Global error logging
+
 app.use((err, req, res, next) => {
-    console.error('GLOBAL ERROR CAPTURED:', err);
+    console.error('GLOBAL ERROR:', err);
     next(err);
 });
 
 app.use(errorMiddleware);
 
 module.exports = app;
+// Trigger fresh bind to port 5000

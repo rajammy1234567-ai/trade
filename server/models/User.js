@@ -73,6 +73,24 @@ const userSchema = new mongoose.Schema({
         default: Date.now
     },
     activatedAt: Date,
+    kycStatus: {
+        type: String,
+        enum: ['unverified', 'pending', 'verified', 'rejected'],
+        default: 'unverified'
+    },
+    kycDocumentType: {
+        type: String,
+        default: ''
+    },
+    kycDocumentNumber: {
+        type: String,
+        default: ''
+    },
+    kycSubmittedAt: Date,
+    kycRejectReason: {
+        type: String,
+        default: ''
+    },
 }, {
     toJSON: { virtuals: true },
     toObject: { virtuals: true }

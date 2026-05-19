@@ -39,13 +39,15 @@ import LevelIncome from "./components/pages/reports/LevelIncome";
 import GenerateTicket from "./components/pages/support/GenerateTicket";
 import TicketStatus from "./components/pages/support/TicketStatus";
 import CashbackIncome from "./components/pages/reports/CashbackIncome";
+import KycVerification from "./components/pages/KycVerification";
+import AdminPortal from "./components/pages/AdminPortal";
 
 function App() {
 
   const location = useLocation();
 
   // NAVBAR HIDE ON DASHBOARD
-  const dashboardRoutes = ["/dashboard", "/dash-profile", "/add-funds", "/activate-account", "/team-package-history", "/my-direct-team", "/my-team", "/my-tree", "/deposit", "/deposit-report", "/transaction-statement", "/withdrawl", "/withdrawl-report", "/referal-income", "/cashback-income", "/level-income", "/rewards-income", "/insentive", "/generate-ticket", "/ticket-status"];
+  const dashboardRoutes = ["/dashboard", "/dash-profile", "/add-funds", "/activate-account", "/team-package-history", "/my-direct-team", "/my-team", "/my-tree", "/deposit", "/deposit-report", "/transaction-statement", "/withdrawl", "/withdrawl-report", "/referal-income", "/cashback-income", "/level-income", "/rewards-income", "/insentive", "/generate-ticket", "/ticket-status", "/kyc", "/admin-portal"];
   const hideNavbar = dashboardRoutes.includes(location.pathname);
 
   return (
@@ -87,6 +89,8 @@ function App() {
           <Route path="/insentive" element={<ProtectedRoute><Insentive/></ProtectedRoute>} />
           <Route path="/generate-ticket" element={<ProtectedRoute><GenerateTicket/></ProtectedRoute>} />
           <Route path="/ticket-status" element={<ProtectedRoute><TicketStatus/></ProtectedRoute>} />
+          <Route path="/kyc" element={<ProtectedRoute><KycVerification /></ProtectedRoute>} />
+          <Route path="/admin-portal" element={<ProtectedRoute><AdminPortal /></ProtectedRoute>} />
         </Routes>
       </AuthProvider>
     </HelmetProvider>

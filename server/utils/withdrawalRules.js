@@ -63,6 +63,12 @@ const getWithdrawalEligibility = async (user, pendingWithdrawal = null) => {
       reason: "Account must be activated before withdrawal.",
     },
     {
+      ok: user?.kycStatus === 'verified',
+      reason: user?.kycStatus === 'pending'
+        ? "Your KYC verification is currently pending review."
+        : "KYC verification is required before you can request withdrawals.",
+    },
+    {
       ok: Boolean(user?.walletAddress?.trim()),
       reason: "Please add your wallet address in Profile first.",
     },
@@ -94,6 +100,8 @@ const getWithdrawalEligibility = async (user, pendingWithdrawal = null) => {
     hasWallet: Boolean(user?.walletAddress?.trim()),
     isActive: Boolean(user?.isActive),
     hasPendingWithdrawal: Boolean(pendingWithdrawal),
+    kycStatus: user?.kycStatus || 'unverified',
+    kycRejectReason: user?.kycRejectReason || '',
     todayIST: getISTDate(),
   };
 };

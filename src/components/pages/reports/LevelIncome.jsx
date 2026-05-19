@@ -1,344 +1,271 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import { motion } from "framer-motion";
 import DashSidebar from "../DashSidebar";
 import DashNavbar from "../DashNavbar";
+import api from "../../../services/api";
+import { toast } from "react-hot-toast";
+import { RefreshCw, Search } from "lucide-react";
+import "../dashboard.css";
 
-export default function DepositReport() {
+export default function LevelIncome() {
   const [openSidebar, setOpenSidebar] = useState(false);
+  const [earnings, setEarnings] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-  const [entries, setEntries] = useState(50);
+  const [entries, setEntries] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const depositData = [
-    // Example data add karna ho to yahan add karo
-    { id: 1, date: "2025-01-01", usdt: "100", status: "Approved" },
-  ];
+  const fetchEarnings = useCallback(async () => {
+    try {
+      setLoading(true);
+      const { data } = await api.get("/transactions/history", {
+        params: { type: "level_income", days: "all" },
+      });
 
-  const filteredData = depositData.filter((item) =>
-    `${item.date} ${item.usdt} ${item.status}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+      const list =
+        data?.transactions ??
+        data?.data?.transactions ??
+        (Array.isArray(data) ? data : []);
 
-  const totalPages = Math.ceil(filteredData.length / entries) || 1;
+      setEarnings(list);
+    } catch (err) {
+      console.error("Level income fetch error:", err?.response?.data || err.message);
+      toast.error(err.response?.data?.message || "Failed to load level income history");
+      setEarnings([]);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchEarnings();
+  }, [fetchEarnings]);
+
+  const filteredEarnings = earnings.filter((item) => {
+    const q = search.toLowerCase().trim();
+    if (!q) return true;
+    return (
+      (item.description || "").toLowerCase().includes(q) ||
+      String(item.amount).includes(q)
+    );
+  });
+
+  const totalPages = Math.ceil(filteredEarnings.length / entries) || 1;
   const startIndex = (currentPage - 1) * entries;
-  const paginatedData = filteredData.slice(startIndex, startIndex + entries);
+  const paginatedData = filteredEarnings.slice(startIndex, startIndex + entries);
 
-  const showingStart = filteredData.length === 0 ? 0 : startIndex + 1;
-  const showingEnd = Math.min(startIndex + entries, filteredData.length);
+  const showingStart = filteredEarnings.length === 0 ? 0 : startIndex + 1;
+  const showingEnd = Math.min(startIndex + entries, filteredEarnings.length);
 
   return (
-    <>
-      <style>{`
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
+    <motion.div className="premium-layout">
+      <DashSidebar openSidebar={openSidebar} setOpenSidebar={setOpenSidebar} />
 
-        body {
-          font-family: "Poppins", sans-serif;
-          background: #020817;
-        }
+      <motion.div className="premium-content-wrapper">
+        <DashNavbar toggleSidebar={() => setOpenSidebar(true)} />
 
-        .deposit-page {
-          min-height: 100vh;
-          background: #020817;
-          display: flex;
-        }
+        <main className="premium-main-content">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+            <motion.div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "24px",
+                flexWrap: "wrap",
+                gap: "12px",
+              }}
+            >
+              <motion.div>
+                <h1 style={{ fontSize: "28px", fontWeight: 900, color: "white", marginBottom: "6px" }}>
+                  Level Income
+                </h1>
+                <p style={{ color: "var(--text-muted)", fontSize: "14px" }}>
+                  {loading ? "Loading…" : `${earnings.length} level commission record(s)`}
+                </p>
+              </motion.div>
+              <button
+                type="button"
+                className="nav-action-btn"
+                onClick={fetchEarnings}
+                title="Refresh"
+                disabled={loading}
+              >
+                <RefreshCw size={18} />
+              </button>
+            </motion.div>
 
-        .deposit-content {
-          flex: 1;
-          min-height: 100vh;
-          padding: 102px 50px 40px;
-          position: relative;
-        }
-
-        .add-new-btn {
-          position: absolute;
-          top: 58px;
-          right: 50px;
-          background: #4b5cf6;
-          color: white;
-          border: none;
-          padding: 9px 18px;
-          border-radius: 25px;
-          font-size: 15px;
-          font-weight: 600;
-          cursor: pointer;
-        }
-
-        .report-card {
-          width: 100%;
-          min-height: 407px;
-          background: #1b1f2b;
-          border-radius: 10px;
-          overflow: hidden;
-          box-shadow: 0 25px 40px rgba(120, 125, 190, 0.55);
-        }
-
-        .report-header {
-          padding: 17px 20px 12px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.65);
-        }
-
-        .report-header h2 {
-          color: white;
-          font-size: 20px;
-          font-weight: 700;
-        }
-
-        .report-body {
-          padding: 12px 15px 25px;
-        }
-
-        .table-controls {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 18px;
-          color: white;
-          font-size: 15px;
-        }
-
-        .search-box {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-        }
-
-        .search-box input {
-          width: 144px;
-          height: 24px;
-          border-radius: 9px;
-          border: 2px solid #4b5cf6;
-          outline: none;
-          padding: 0 10px;
-          font-size: 14px;
-        }
-
-        .entries-box {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-        }
-
-        .entries-box select {
-          width: 62px;
-          height: 27px;
-          border-radius: 7px;
-          border: 1px solid #dcdcdc;
-          outline: none;
-          padding-left: 8px;
-          font-size: 14px;
-        }
-
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          border: 1px solid rgba(255,255,255,0.8);
-          color: white;
-        }
-
-        thead {
-          background: #080b12;
-        }
-
-        th {
-          padding: 11px 5px;
-          text-align: left;
-          font-size: 14px;
-          font-weight: 700;
-        }
-
-        td {
-          padding: 11px 5px;
-          text-align: center;
-          font-size: 15px;
-          color: white;
-        }
-
-        tbody tr {
-          background: #1b1f2b;
-        }
-
-        .date-col {
-          width: 44%;
-        }
-
-        .usdt-col {
-          width: 13%;
-        }
-
-        .status-col {
-          width: 43%;
-        }
-
-        .bottom-area {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-top: 21px;
-          color: white;
-          font-size: 15px;
-        }
-
-        .pagination {
-          display: flex;
-        }
-
-        .page-btn {
-          background: white;
-          color: #6c757d;
-          border: 1px solid #ddd;
-          padding: 8px 13px;
-          cursor: pointer;
-          font-size: 14px;
-        }
-
-        .page-btn:first-child {
-          border-radius: 4px 0 0 4px;
-        }
-
-        .page-btn:last-child {
-          border-radius: 0 4px 4px 0;
-        }
-
-        .page-btn:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
-
-        @media (max-width: 768px) {
-          .deposit-content {
-            padding: 95px 15px 30px;
-          }
-
-          .add-new-btn {
-            right: 15px;
-            top: 55px;
-          }
-
-          .table-controls,
-          .bottom-area {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 15px;
-          }
-
-          table {
-            min-width: 650px;
-          }
-
-          .table-wrapper {
-            overflow-x: auto;
-          }
-        }
-      `}</style>
-
-      <DashNavbar toggleSidebar={() => setOpenSidebar(true)} />
-
-      <div className="deposit-page">
-        <DashSidebar
-          openSidebar={openSidebar}
-          setOpenSidebar={setOpenSidebar}
-        />
-
-        <div className="deposit-content">
-          <button className="add-new-btn">✚ Add New</button>
-
-          <div className="report-card">
-            <div className="report-header">
-              <h2>Deposit History</h2>
-            </div>
-
-            <div className="report-body">
-              <div className="table-controls">
-                <div className="search-box">
-                  <strong>Search:</strong>
-                  <input
-                    type="text"
-                    value={search}
-                    onChange={(e) => {
-                      setSearch(e.target.value);
-                      setCurrentPage(1);
-                    }}
-                  />
-                </div>
-
-                <div className="entries-box">
-                  <strong>Show</strong>
-                  <select
-                    value={entries}
-                    onChange={(e) => {
-                      setEntries(Number(e.target.value));
-                      setCurrentPage(1);
-                    }}
-                  >
-                    <option value={10}>10</option>
-                    <option value={25}>25</option>
-                    <option value={50}>50</option>
-                    <option value={100}>100</option>
-                  </select>
-                  <strong>entries</strong>
-                </div>
+            {/* Controls */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px', marginBottom: '20px' }}>
+              <div style={{ position: 'relative', width: '100%', maxWidth: '360px' }}>
+                <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                <input
+                  type="text"
+                  placeholder="Search level commissions..."
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  style={{
+                    width: "100%",
+                    padding: "12px 16px 12px 36px",
+                    background: "rgba(0,0,0,0.25)",
+                    border: "1px solid var(--border, rgba(255,255,255,0.1))",
+                    borderRadius: "10px",
+                    color: "white",
+                    outline: "none",
+                  }}
+                />
               </div>
 
-              <div className="table-wrapper">
-                <table>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'white' }}>
+                <span>Show</span>
+                <select
+                  value={entries}
+                  onChange={(e) => {
+                    setEntries(Number(e.target.value));
+                    setCurrentPage(1);
+                  }}
+                  style={{
+                    background: "rgba(0,0,0,0.35)",
+                    border: "1px solid var(--border, rgba(255,255,255,0.1))",
+                    color: "white",
+                    padding: "8px 12px",
+                    borderRadius: "8px",
+                    outline: "none"
+                  }}
+                >
+                  <option value={10}>10</option>
+                  <option value={25}>25</option>
+                  <option value={50}>50</option>
+                </select>
+                <span>entries</span>
+              </div>
+            </div>
+
+            {/* Table Container */}
+            <motion.div
+              style={{
+                background: "var(--bg-card, #151921)",
+                border: "1px solid var(--border, rgba(255,255,255,0.1))",
+                borderRadius: "16px",
+                overflow: "hidden",
+              }}
+            >
+              <motion.div style={{ overflowX: "auto" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse" }}>
                   <thead>
-                    <tr>
-                      <th className="date-col">Date</th>
-                      <th className="usdt-col">↕ USDT Value</th>
-                      <th className="status-col">Status</th>
+                    <tr style={{ background: "rgba(0,0,0,0.3)" }}>
+                      {["S.No", "Date", "Description", "Commission Earned", "Status"].map((h) => (
+                        <th
+                          key={h}
+                          style={{
+                            padding: "14px 16px",
+                            textAlign: h === "Commission Earned" ? "right" : "left",
+                            fontSize: "11px",
+                            fontWeight: 800,
+                            textTransform: "uppercase",
+                            letterSpacing: "0.5px",
+                            color: "var(--text-muted)",
+                          }}
+                        >
+                          {h}
+                        </th>
+                      ))}
                     </tr>
                   </thead>
-
                   <tbody>
-                    {paginatedData.length > 0 ? (
-                      paginatedData.map((item) => (
-                        <tr key={item.id}>
-                          <td>{item.date}</td>
-                          <td>{item.usdt}</td>
-                          <td>{item.status}</td>
+                    {loading ? (
+                      <tr>
+                        <td colSpan={5} style={{ textAlign: "center", padding: "48px", color: "var(--text-muted)" }}>
+                          Loading level history…
+                        </td>
+                      </tr>
+                    ) : paginatedData.length > 0 ? (
+                      paginatedData.map((t, idx) => (
+                        <tr key={t._id} style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                          <td style={{ padding: "14px 16px", color: "white" }}>
+                            {startIndex + idx + 1}
+                          </td>
+                          <td style={{ padding: "14px 16px", color: "white" }}>
+                            {t.createdAt
+                              ? new Date(t.createdAt).toLocaleDateString("en-IN", {
+                                  day: "2-digit",
+                                  month: "short",
+                                  year: "numeric",
+                                })
+                              : "—"}
+                          </td>
+                          <td style={{ padding: "14px 16px", color: "white" }}>
+                            {t.description || "Level Commission"}
+                          </td>
+                          <td
+                            style={{
+                              padding: "14px 16px",
+                              textAlign: "right",
+                              fontWeight: 700,
+                              color: "#22c55e",
+                            }}
+                          >
+                            + ₹{Number(t.amount).toLocaleString("en-IN")}
+                          </td>
+                          <td style={{ padding: "14px 16px" }}>
+                            <span
+                              style={{
+                                fontSize: "11px",
+                                fontWeight: 700,
+                                padding: "4px 10px",
+                                borderRadius: "50px",
+                                background: "rgba(34,197,94,0.15)",
+                                color: "#22c55e",
+                              }}
+                            >
+                              COMPLETED
+                            </span>
+                          </td>
                         </tr>
                       ))
                     ) : (
                       <tr>
-                        <td colSpan="3">No data found</td>
+                        <td colSpan={5} style={{ textAlign: "center", padding: "48px", color: "var(--text-muted)" }}>
+                          No level income recorded yet. Build your downline network to earn commission!
+                        </td>
                       </tr>
                     )}
                   </tbody>
                 </table>
-              </div>
+              </motion.div>
+            </motion.div>
 
-              <div className="bottom-area">
-                <p>
-                  Showing {showingStart} to {showingEnd} of{" "}
-                  {filteredData.length} entries
-                </p>
-
-                <div className="pagination">
+            {/* Pagination Controls */}
+            {filteredEarnings.length > 0 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '20px', flexWrap: 'wrap', gap: '10px', color: 'var(--text-muted)', fontSize: '13px' }}>
+                <p>Showing {showingStart} to {showingEnd} of {filteredEarnings.length} entries</p>
+                <div style={{ display: 'flex', gap: '8px' }}>
                   <button
-                    className="page-btn"
                     disabled={currentPage === 1}
                     onClick={() => setCurrentPage(currentPage - 1)}
+                    className="nav-action-btn"
+                    style={{ padding: '6px 14px', height: 'auto', borderRadius: '6px' }}
                   >
                     Previous
                   </button>
-
                   <button
-                    className="page-btn"
                     disabled={currentPage === totalPages}
                     onClick={() => setCurrentPage(currentPage + 1)}
+                    className="nav-action-btn"
+                    style={{ padding: '6px 14px', height: 'auto', borderRadius: '6px' }}
                   >
                     Next
                   </button>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
+            )}
+
+          </motion.div>
+        </main>
+      </motion.div>
+    </motion.div>
   );
 }

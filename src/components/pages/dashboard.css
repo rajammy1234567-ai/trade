@@ -179,6 +179,8 @@
   align-items: center;
   justify-content: space-between;
   border: 1px solid var(--border);
+  flex: 1 1 240px;
+  min-width: 260px;
 }
 
 .ref-code-label {

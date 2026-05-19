@@ -170,3 +170,112 @@ exports.getTeamTree = async (req, res, next) => {
     next(err);
   }
 };
+
+exports.submitKYC = async (req, res, next) => {
+  try {
+    const { documentType, documentNumber } = req.body;
+
+    if (!documentType || !documentNumber) {
+      return res.status(400).json({
+        status: "fail",
+        message: "Please provide document type and document number."
+      });
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(
+      req.user.id,
+      {
+        kycStatus: "pending",
+        kycDocumentType: documentType,
+        kycDocumentNumber: documentNumber,
+        kycSubmittedAt: new Date(),
+        kycRejectReason: ""
+      },
+      { new: true }
+    );
+
+    res.status(200).json({
+      status: "success",
+      message: "KYC documents submitted successfully for verification.",
+      data: {
+        user: updatedUser
+      }
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.reviewKYC = async (req, res, next) => {
+  try {
+    if (req.user.role !== 'admin') {
+      return res.status(403).json({
+        status: "fail",
+        message: "You are not authorized to perform this action."
+      });
+    }
+
+    const { targetUserId, action, rejectReason } = req.body;
+
+    if (!targetUserId || !action || !['verified', 'rejected'].includes(action)) {
+      return res.status(400).json({
+        status: "fail",
+        message: "Please provide targetUserId and a valid action ('verified' or 'rejected')."
+      });
+    }
+
+    const updateFields = { kycStatus: action };
+    if (action === 'rejected') {
+      updateFields.kycRejectReason = rejectReason || "Documents provided are invalid or illegible.";
+    } else {
+      updateFields.kycRejectReason = "";
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(
+      targetUserId,
+      updateFields,
+      { new: true }
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({
+        status: "fail",
+        message: "Target user not found."
+      });
+    }
+
+    res.status(200).json({
+      status: "success",
+      message: `KYC has been successfully ${action}.`,
+      data: {
+        user: updatedUser
+      }
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getAllUsersAdmin = async (req, res, next) => {
+  try {
+    if (req.user.role !== 'admin') {
+      return res.status(403).json({
+        status: "fail",
+        message: "You are not authorized to access this resource."
+      });
+    }
+
+    const users = await User.find()
+      .select("_id name email role kycStatus kycDocumentType kycDocumentNumber kycSubmittedAt kycRejectReason isActive balance totalEarnings teamSize createdAt")
+      .sort({ kycSubmittedAt: -1, createdAt: -1 })
+      .lean();
+
+    res.status(200).json({
+      status: "success",
+      count: users.length,
+      data: users
+    });
+  } catch (err) {
+    next(err);
+  }
+};
